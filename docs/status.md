@@ -2,6 +2,12 @@
 
 آخرین به‌روزرسانی: ۶ دی ۱۴۰۵ (۲۷ دسامبر ۲۰۲۶)
 
+## گیت‌هاب
+
+- ریپازیتوری عمومی: https://github.com/erfanhazratgholi/bloomy
+- پروژه گیت‌هاب «Bloomy» (خصوصی، متصل به ریپازیتوری): https://github.com/users/erfanhazratgholi/projects/2
+- کارهای باز بلومی در ستون Todo پروژه ثبت شده‌اند.
+
 ## پیج
 
 - پیج: [@bloomy.beautyshop](https://www.instagram.com/bloomy.beautyshop)
