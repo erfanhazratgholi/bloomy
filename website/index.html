@@ -1,0 +1,731 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>بلومی | محصولات آرایشی و مراقبت پوست</title>
+<style>
+@font-face{
+  font-family:"Dana";
+  src:url("assets/Dana-Medium.ttf") format("truetype");
+  font-weight:400 700;
+  font-display:swap;
+}
+:root{
+  --cream:#fbf3e7;
+  --cream-2:#f6e9d7;
+  --paper:#fffaf2;
+  --pink:#f6c9d4;
+  --pink-soft:#fbe3ea;
+  --petal:#d97b8c;
+  --petal-deep:#bc4a63;
+  --brown:#4a2410;
+  --brown-2:#6b3a1e;
+  --ink:#3d2113;
+  --muted:#8a6a55;
+  --line:#eeddc9;
+  --radius:22px;
+  --shadow:0 14px 34px rgba(74,36,16,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"Dana",Tahoma,system-ui,sans-serif;
+  background:var(--cream);
+  color:var(--ink);
+  line-height:1.9;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  -webkit-font-smoothing:antialiased;
+}
+button{font-family:inherit;min-height:2.25rem;cursor:pointer}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{width:min(1120px,100% - 2.5rem);margin-inline:auto}
+
+/* ---------- header ---------- */
+header{
+  position:sticky;top:0;z-index:40;
+  background:rgba(251,243,231,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav{display:flex;align-items:center;gap:1.25rem;padding:.65rem 0}
+.brand{display:flex;align-items:center;gap:.6rem;text-decoration:none}
+.brand img{width:42px;height:42px;border-radius:13px;object-fit:cover}
+.brand b{font-size:1.15rem;color:var(--brown)}
+.brand small{display:block;font-size:.68rem;color:var(--muted);line-height:1.4}
+.nav-links{display:flex;gap:1.4rem;margin-inline-start:auto}
+.nav-links a{text-decoration:none;color:var(--brown-2);font-size:.95rem;padding:.45rem .1rem}
+.nav-links a:hover{color:var(--petal-deep)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
+  border:0;border-radius:999px;text-decoration:none;
+  padding:.7rem 1.5rem;font-size:1rem;font-weight:700;
+  transition:transform .15s ease,background .15s ease;
+}
+.btn:active{transform:scale(.97)}
+.btn-pink{background:var(--petal-deep);color:#fff}
+.btn-pink:hover{background:#a53d55}
+.btn-brown{background:var(--brown);color:var(--cream)}
+.btn-brown:hover{background:var(--brown-2)}
+.btn-ghost{background:transparent;color:var(--brown);border:1.5px solid var(--brown)}
+.btn-ghost:hover{background:var(--cream-2)}
+.btn-sm{padding:.5rem 1.15rem;font-size:.92rem}
+.nav .btn{margin-inline-start:.5rem}
+.nav .btn{white-space:nowrap}
+.brand small{white-space:nowrap}
+@media(max-width:820px){.nav-links{display:none}.nav .btn{margin-inline-start:auto}}
+@media(max-width:480px){
+  .brand small{display:none}
+  .nav .btn{padding:.5rem 1rem;font-size:.88rem}
+  .brand img{width:38px;height:38px}
+}
+
+/* ---------- hero ---------- */
+.hero{padding:2.6rem 0 2.2rem;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:2.5rem;align-items:center}
+.pill{
+  display:inline-flex;align-items:center;gap:.45rem;
+  background:var(--pink-soft);color:var(--petal-deep);
+  border-radius:999px;padding:.25rem .95rem;font-size:.85rem;font-weight:700;
+}
+.pill .dot{width:8px;height:8px;border-radius:50%;background:var(--petal)}
+h1{font-size:clamp(2rem,5.4vw,3.4rem);line-height:1.45;margin:.9rem 0 .6rem;color:var(--brown)}
+h1 .hl{color:var(--petal-deep)}
+.lead{font-size:1.08rem;color:var(--brown-2);margin:0 0 1.6rem;max-width:34rem}
+.hero-cta{display:flex;gap:.8rem;flex-wrap:wrap}
+.hero-note{margin-top:1.1rem;color:var(--muted);font-size:.9rem;display:flex;align-items:center;gap:.5rem}
+.hero-art{position:relative}
+.hero-art .logo-card{
+  border-radius:34px;overflow:hidden;box-shadow:var(--shadow);
+  border:1px solid var(--line);
+}
+.hero-art .logo-card img{width:100%;aspect-ratio:1/1;object-fit:cover}
+.badge-float{
+  position:absolute;background:var(--paper);border:1px solid var(--line);
+  border-radius:16px;padding:.55rem 1rem;box-shadow:var(--shadow);
+  font-size:.9rem;font-weight:700;color:var(--brown);
+  display:flex;align-items:center;gap:.5rem;
+}
+.badge-float svg{flex:none}
+.bf-1{top:7%;inset-inline-start:-14px}
+.bf-2{bottom:9%;inset-inline-end:-10px}
+.petal-deco{position:absolute;pointer-events:none;opacity:.55}
+@media(max-width:820px){
+  .hero-grid{grid-template-columns:1fr;gap:1.8rem}
+  .bf-1{inset-inline-start:8px}
+  .bf-2{inset-inline-end:8px}
+}
+
+/* ---------- trust strip ---------- */
+.trust{background:var(--brown);color:var(--cream)}
+.trust .wrap{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;
+  padding:1.15rem 0;text-align:center;
+}
+.trust div{font-size:.98rem;font-weight:700}
+.trust span{display:block;font-size:.8rem;font-weight:400;color:#e3c8ae;line-height:1.7}
+@media(max-width:820px){.trust .wrap{grid-template-columns:repeat(2,1fr)}}
+
+/* ---------- sections ---------- */
+section{padding:3.4rem 0 .6rem}
+.sec-head{max-width:40rem;margin-bottom:1.8rem}
+.sec-head .kicker{color:var(--petal-deep);font-weight:700;font-size:.92rem}
+h2{font-size:clamp(1.55rem,3.6vw,2.15rem);color:var(--brown);margin:.3rem 0 .4rem;line-height:1.55}
+.sec-head p{margin:0;color:var(--brown-2)}
+
+/* why */
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.2rem;align-items:start}
+.why-card{
+  background:var(--paper);border:1px solid var(--line);
+  border-radius:var(--radius);padding:1.6rem 1.7rem;
+}
+.why-card h3{margin:.2rem 0 .5rem;color:var(--brown);font-size:1.2rem}
+.why-card p{margin:0;color:var(--brown-2)}
+.check-list{list-style:none;margin:0;padding:0;display:grid;gap:1rem}
+.check-list li{display:flex;gap:.8rem;align-items:flex-start}
+.check-list .ic{
+  flex:none;width:40px;height:40px;border-radius:13px;
+  background:var(--pink-soft);display:grid;place-items:center;margin-top:.2rem;
+}
+.check-list b{color:var(--brown);display:block;line-height:1.7}
+.check-list span{color:var(--brown-2);font-size:.95rem}
+@media(max-width:820px){.why-grid{grid-template-columns:1fr}}
+
+/* categories */
+.cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.cat{
+  border:1px solid var(--line);background:var(--paper);
+  border-radius:var(--radius);padding:1.4rem 1.1rem;text-align:center;
+  transition:transform .15s ease,border-color .15s ease;
+}
+.cat:hover{transform:translateY(-3px);border-color:var(--pink)}
+.cat .ic{
+  width:64px;height:64px;margin:0 auto .7rem;border-radius:20px;
+  display:grid;place-items:center;
+}
+.cat b{color:var(--brown);display:block;font-size:1.05rem}
+.cat span{color:var(--muted);font-size:.85rem}
+@media(max-width:820px){.cat-grid{grid-template-columns:repeat(2,1fr)}}
+
+/* products */
+.chips{display:flex;gap:.55rem;flex-wrap:wrap;margin-bottom:1.5rem}
+.chip{
+  border:1.5px solid var(--line);background:var(--paper);color:var(--brown-2);
+  border-radius:999px;padding:.42rem 1.15rem;font-size:.95rem;
+}
+.chip[aria-pressed="true"]{background:var(--brown);border-color:var(--brown);color:var(--cream);font-weight:700}
+.prod-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.prod{
+  background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;
+}
+.prod .art{position:relative;padding:1.3rem 1rem .4rem;display:grid;place-items:center}
+.prod .art svg{width:104px;height:132px}
+.sample-tag{
+  position:absolute;top:.8rem;inset-inline-start:.8rem;
+  background:var(--pink);color:var(--brown);
+  font-size:.72rem;font-weight:700;border-radius:999px;padding:.1rem .65rem;
+}
+.prod .body{padding:.5rem 1.1rem 1.15rem;display:flex;flex-direction:column;gap:.15rem;flex:1}
+.prod .cat-name{font-size:.8rem;color:var(--petal-deep);font-weight:700}
+.prod h3{margin:0;color:var(--brown);font-size:1.05rem;line-height:1.7}
+.prod .desc{color:var(--muted);font-size:.88rem;margin:0}
+.prod .price{margin-top:auto;padding-top:.7rem;color:var(--brown-2);font-size:.92rem}
+.prod .price b{color:var(--brown)}
+.add-btn{
+  margin-top:.55rem;width:100%;border-radius:14px;border:1.5px solid var(--petal-deep);
+  background:transparent;color:var(--petal-deep);font-weight:700;padding:.55rem;
+  font-size:.95rem;transition:background .15s ease,color .15s ease;
+}
+.add-btn:hover{background:var(--pink-soft)}
+.add-btn.added{background:var(--petal-deep);color:#fff}
+.prod-note{color:var(--muted);font-size:.9rem;margin-top:1.2rem;text-align:center}
+@media(max-width:980px){.prod-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:680px){
+  .prod-grid{grid-template-columns:repeat(2,1fr);gap:.7rem}
+  .prod .art svg{width:84px;height:108px}
+  .prod .body{padding:.4rem .85rem .95rem}
+}
+
+/* order steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.step{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem}
+.step .num{
+  width:44px;height:44px;border-radius:50%;background:var(--pink);
+  color:var(--brown);font-weight:700;font-size:1.15rem;
+  display:grid;place-items:center;margin-bottom:.8rem;
+}
+.step h3{margin:0 0 .35rem;color:var(--brown);font-size:1.1rem}
+.step p{margin:0;color:var(--brown-2);font-size:.96rem}
+@media(max-width:820px){.steps{grid-template-columns:1fr}}
+
+/* delivery band */
+.band{
+  margin-top:3.2rem;background:linear-gradient(120deg,var(--pink-soft),var(--pink));
+  border-radius:30px;padding:2.2rem;display:grid;
+  grid-template-columns:1.2fr .8fr;gap:1.6rem;align-items:center;
+}
+.band h2{margin-top:0}
+.band p{margin:0;color:var(--brown-2)}
+.band .side{text-align:center}
+.band .side img{width:150px;height:150px;object-fit:cover;border-radius:26px;margin:0 auto .9rem;box-shadow:var(--shadow)}
+@media(max-width:820px){.band{grid-template-columns:1fr;padding:1.7rem 1.4rem}}
+
+/* faq */
+.faq{max-width:46rem}
+.faq-item{border:1px solid var(--line);background:var(--paper);border-radius:18px;margin-bottom:.7rem;overflow:hidden}
+.faq-q{
+  width:100%;background:none;border:0;text-align:right;
+  padding:1rem 1.3rem;font-size:1.02rem;font-weight:700;color:var(--brown);
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;
+}
+.faq-q .chev{flex:none;transition:transform .2s ease;color:var(--petal-deep)}
+.faq-item.open .chev{transform:rotate(180deg)}
+.faq-a{display:none;padding:0 1.3rem 1.15rem;color:var(--brown-2)}
+.faq-item.open .faq-a{display:block}
+
+/* footer */
+footer{margin-top:3.6rem;background:var(--brown);color:var(--cream)}
+.foot{display:grid;grid-template-columns:1.2fr .8fr;gap:2rem;padding:2.6rem 0 1.6rem;align-items:start}
+.foot img{width:132px;height:132px;object-fit:cover;border-radius:24px}
+.foot p{color:#e3c8ae;margin:.8rem 0 0;max-width:26rem}
+.foot h3{margin:0 0 .7rem;font-size:1.05rem}
+.foot a{color:var(--cream);text-decoration:none}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:.45rem}
+.foot ul a{color:#e3c8ae;padding:.3rem 0;display:inline-block}
+.foot ul a:hover{color:#fff}
+.foot-bar{
+  border-top:1px solid rgba(251,243,231,.18);padding:1rem 0 1.4rem;
+  display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+  color:#cfa987;font-size:.88rem;
+}
+@media(max-width:820px){.foot{grid-template-columns:1fr}}
+
+/* list bar + drawer */
+.list-bar{
+  position:fixed;inset-inline:0;bottom:0;z-index:50;
+  padding:.8rem 1rem calc(.8rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  display:none;justify-content:center;pointer-events:none;
+}
+.list-bar.show{display:flex}
+.list-bar button{
+  pointer-events:auto;background:var(--brown);color:var(--cream);border:0;
+  border-radius:999px;padding:.85rem 1.9rem;font-size:1rem;font-weight:700;
+  box-shadow:0 16px 36px rgba(74,36,16,.35);
+  display:flex;align-items:center;gap:.6rem;
+}
+.list-bar .count{
+  background:var(--petal);color:#fff;border-radius:999px;
+  min-width:26px;height:26px;display:grid;place-items:center;font-size:.85rem;padding:0 .4rem;
+}
+.overlay{
+  position:fixed;inset:0;background:rgba(61,33,19,.45);z-index:60;
+  display:none;align-items:flex-end;justify-content:center;
+}
+.overlay.show{display:flex}
+.sheet{
+  background:var(--paper);width:min(520px,100%);max-height:86dvh;overflow:auto;
+  border-radius:28px 28px 0 0;padding:1.6rem 1.5rem calc(1.6rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+}
+@media(min-width:640px){.overlay{align-items:center}.sheet{border-radius:28px}}
+.sheet h3{margin:0 0 .3rem;color:var(--brown);font-size:1.25rem}
+.sheet .sub{color:var(--muted);font-size:.92rem;margin:0 0 1.1rem}
+.sheet ul{list-style:none;margin:0 0 1.2rem;padding:0;display:grid;gap:.55rem}
+.sheet li{
+  display:flex;align-items:center;gap:.7rem;background:var(--cream);
+  border:1px solid var(--line);border-radius:14px;padding:.6rem .95rem;
+}
+.sheet li b{color:var(--brown);flex:1}
+.sheet li button{
+  border:0;background:var(--pink-soft);color:var(--petal-deep);
+  border-radius:10px;padding:.25rem .8rem;font-size:.88rem;font-weight:700;
+}
+.sheet .actions{display:grid;gap:.6rem}
+.sheet .close-x{
+  float:left;border:0;background:var(--cream-2);color:var(--brown);
+  width:38px;height:38px;border-radius:12px;font-size:1.05rem;
+}
+.copied-msg{display:none;text-align:center;color:var(--petal-deep);font-weight:700;margin-top:.7rem}
+.copied-msg.show{display:block}
+
+.reveal{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  *{transition:none !important}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="بلومی">
+      <img src="assets/logo-b.jpg" alt="نشان بلومی" />
+      <span><b>بلومی</b><small>محصولات آرایشی و مراقبت پوست</small></span>
+    </a>
+    <nav class="nav-links" aria-label="بخش‌های سایت">
+      <a href="#why">چرا بلومی؟</a>
+      <a href="#cats">دسته‌بندی</a>
+      <a href="#products">محصولات</a>
+      <a href="#order">نحوه سفارش</a>
+      <a href="#faq">سوالات متداول</a>
+    </nav>
+    <a class="btn btn-pink btn-sm" href="https://www.instagram.com/bloomy.beautyshop" target="_blank" rel="noopener">سفارش از دایرکت</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- hero -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="pill"><span class="dot"></span>نسخه نمونه فروشگاه بلومی</span>
+        <h1>اصل بخر،<br />با <span class="hl">خیال راحت</span> استفاده کن</h1>
+        <p class="lead">بلومی فروشگاه محصولات آرایشی و مراقبت پوست اورجینال و وارداتی است؛ چون این روزها محصول فیک زیاد شده و کسی هم درست‌وحسابی نظارت نمی‌کند. ما اینجاییم که پوستت قربانی تقلبی‌ها نشود.</p>
+        <div class="hero-cta">
+          <a class="btn btn-pink" href="#products">دیدن محصولات</a>
+          <a class="btn btn-ghost" href="https://www.instagram.com/bloomy.beautyshop" target="_blank" rel="noopener">اینستاگرام بلومی</a>
+        </div>
+        <p class="hero-note">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11Z" stroke="#bc4a63" stroke-width="2"/><circle cx="12" cy="10" r="2.6" fill="#bc4a63"/></svg>
+          فعلاً فقط در تهران ارسال داریم و سفارش‌ها از دایرکت اینستاگرام ثبت می‌شود.
+        </p>
+      </div>
+      <div class="hero-art">
+        <div class="logo-card"><img src="assets/logo-pink.jpg" alt="لوگوی بلومی روی پس‌زمینه صورتی" /></div>
+        <div class="badge-float bf-1">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3Z" stroke="#bc4a63" stroke-width="2" stroke-linejoin="round"/><path d="m9 12 2.2 2.2L15.5 10" stroke="#bc4a63" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          اورجینال و وارداتی
+        </div>
+        <div class="badge-float bf-2">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h13v9H4zM17 10h2.5L22 13v3h-5" stroke="#bc4a63" stroke-width="2" stroke-linejoin="round"/><circle cx="7.5" cy="18.5" r="1.8" fill="#bc4a63"/><circle cx="18.5" cy="18.5" r="1.8" fill="#bc4a63"/></svg>
+          ارسال در تهران
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- trust -->
+  <div class="trust">
+    <div class="wrap">
+      <div>اورجینال و وارداتی<span>بدون محصول فیک و های‌کپی</span></div>
+      <div>تیم دونفره<span>خودمان پاسخ‌گوی دایرکتیم</span></div>
+      <div>ارسال در تهران<span>فعلاً فقط داخل تهران</span></div>
+      <div>سفارش از دایرکت<span dir="ltr">@bloomy.beautyshop</span></div>
+    </div>
+  </div>
+
+  <!-- why -->
+  <section id="why">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker">چرا بلومی؟</span>
+        <h2>چون پوستت جای آزمون‌وخطای محصول فیک نیست</h2>
+        <p>بلومی را دو نفر راه انداختیم، بعد از اینکه دیدیم چقدر محصول آرایشی تقلبی بدون نظارت فروخته می‌شود و خیلی‌ها بدون اینکه بدانند، روی پوستشان استفاده می‌کنند.</p>
+      </div>
+      <div class="why-grid">
+        <div class="why-card reveal">
+          <h3>اصل یا فیک؟ سؤال هر خرید</h3>
+          <p>برای ما «اورجینال بودن» فقط یک شعار روی بیو نیست. همه محصولات بلومی اورجینال و وارداتی‌اند و روی اصالتشان حساسیم؛ چون می‌دانیم یک محصول فیک می‌تواند به پوست آسیب بزند. درباره هر محصولی سؤال داشتی، قبل از خرید توی دایرکت ازمان بپرس؛ با حوصله جواب می‌دهیم.</p>
+        </div>
+        <ul class="check-list reveal">
+          <li>
+            <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3Z" stroke="#bc4a63" stroke-width="2" stroke-linejoin="round"/><path d="m9 12 2.2 2.2L15.5 10" stroke="#bc4a63" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span><b>فقط محصول اورجینال</b><span>محصول فیک و های‌کپی توی بلومی جایی ندارد.</span></span>
+          </li>
+          <li>
+            <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="9" cy="8" r="3.2" stroke="#bc4a63" stroke-width="2"/><path d="M3.5 19c.7-3 2.8-4.5 5.5-4.5S13.8 16 14.5 19M16 5.4a3.2 3.2 0 0 1 0 5.9M17.8 14.7c1.6.6 2.6 2 3 4.3" stroke="#bc4a63" stroke-width="2" stroke-linecap="round"/></svg></span>
+            <span><b>تیم دونفره و پاسخ‌گو</b><span>خودمان دایرکت را جواب می‌دهیم، نه ربات و نه واسطه.</span></span>
+          </li>
+          <li>
+            <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21C7 16.5 4 13.3 4 9.8A4.8 4.8 0 0 1 12 6a4.8 4.8 0 0 1 8 3.8c0 3.5-3 6.7-8 11.2Z" stroke="#bc4a63" stroke-width="2" stroke-linejoin="round"/></svg></span>
+            <span><b>سلامت پوست، اولویت اول</b><span>هدفمان فروش به هر قیمتی نیست؛ پوست سالم تو مهم‌تر است.</span></span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- categories -->
+  <section id="cats">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker">دسته‌بندی‌ها</span>
+        <h2>دنبال چی می‌گردی؟</h2>
+        <p>روی هر دسته بزن تا محصولات نمونه همان دسته را ببینی.</p>
+      </div>
+      <div class="cat-grid" id="catGrid"></div>
+    </div>
+  </section>
+
+  <!-- products -->
+  <section id="products">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker">محصولات نمونه</span>
+        <h2>این‌ها نمونه‌اند، برای دیدن شکل فروشگاه</h2>
+        <p>کارت‌های زیر دسته‌های نمونه‌اند و موجودی واقعی نیستند. قیمت و موجودی روز را توی دایرکت بپرس. می‌توانی محصول‌ها را به «لیست سفارش» اضافه کنی و متنش را برایمان بفرستی.</p>
+      </div>
+      <div class="chips" id="chips" role="group" aria-label="فیلتر دسته‌بندی"></div>
+      <div class="prod-grid" id="prodGrid"></div>
+      <p class="prod-note">قیمت‌ها در این نسخه نمونه‌اند؛ برای قیمت و موجودی واقعی، در دایرکت پیام بده.</p>
+    </div>
+  </section>
+
+  <!-- order -->
+  <section id="order">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker">نحوه سفارش</span>
+        <h2>سفارش در سه قدم ساده</h2>
+      </div>
+      <div class="steps">
+        <div class="step reveal">
+          <div class="num">۱</div>
+          <h3>محصولت را انتخاب کن</h3>
+          <p>از دسته‌بندی‌ها بگرد و هر محصولی را خواستی به لیست سفارش اضافه کن؛ یا مستقیم اسمش را در دایرکت بگو.</p>
+        </div>
+        <div class="step reveal">
+          <div class="num">۲</div>
+          <h3>در دایرکت پیام بده</h3>
+          <p>به پیج <b dir="ltr">@bloomy.beautyshop</b> پیام بده؛ قیمت و موجودی روز را همان‌جا با هم نهایی می‌کنیم.</p>
+        </div>
+        <div class="step reveal">
+          <div class="num">۳</div>
+          <h3>در تهران تحویل بگیر</h3>
+          <p>فعلاً ارسالمان فقط داخل تهران است. جزئیات ارسال را هنگام ثبت سفارش در دایرکت هماهنگ می‌کنیم.</p>
+        </div>
+      </div>
+
+      <div class="band reveal">
+        <div>
+          <h2>فعلاً فقط تهران 🌸</h2>
+          <p>تازه شروع کرده‌ایم و برای اینکه کیفیت و اصالت محصول‌ها را درست مدیریت کنیم، فعلاً فقط در تهران ارسال داریم. اگر از شهر دیگری هستی، پیج را دنبال کن؛ به‌محض اینکه ارسال را گسترش بدهیم، همان‌جا خبرش را می‌دهیم.</p>
+        </div>
+        <div class="side">
+          <img src="assets/logo-cream.jpg" alt="لوگوی بلومی روی پس‌زمینه کرمی" />
+          <a class="btn btn-brown" href="https://www.instagram.com/bloomy.beautyshop" target="_blank" rel="noopener">رفتن به اینستاگرام بلومی</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- faq -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker">سوالات متداول</span>
+        <h2>سؤال‌هایی که زیاد ازمان می‌پرسند</h2>
+      </div>
+      <div class="faq" id="faqList"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <img src="assets/logo-brown.jpg" alt="لوگوی بلومی روی پس‌زمینه قهوه‌ای" />
+        <p>بلومی؛ فروشگاه محصولات آرایشی و مراقبت پوست اورجینال و وارداتی. اصل بخر، با خیال راحت استفاده کن.</p>
+      </div>
+      <div>
+        <h3>دسترسی سریع</h3>
+        <ul>
+          <li><a href="#why">چرا بلومی؟</a></li>
+          <li><a href="#cats">دسته‌بندی‌ها</a></li>
+          <li><a href="#products">محصولات نمونه</a></li>
+          <li><a href="#order">نحوه سفارش</a></li>
+          <li><a href="https://www.instagram.com/bloomy.beautyshop" target="_blank" rel="noopener">اینستاگرام: <span dir="ltr">@bloomy.beautyshop</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bar">
+      <span>بلومی — نسخه نمونه فروشگاه</span>
+      <span>ارسال فعلاً فقط در تهران</span>
+    </div>
+  </div>
+</footer>
+
+<!-- order list -->
+<div class="list-bar" id="listBar">
+  <button type="button" id="openSheet">
+    لیست سفارش من
+    <span class="count" id="listCount">۰</span>
+  </button>
+</div>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="sheet">
+    <button type="button" class="close-x" id="closeSheet" aria-label="بستن">✕</button>
+    <h3 id="sheetTitle">لیست سفارش تو</h3>
+    <p class="sub">این لیست را کپی کن و در دایرکت بلومی بفرست؛ قیمت و موجودی روز را همان‌جا نهایی می‌کنیم.</p>
+    <ul id="sheetList"></ul>
+    <div class="actions">
+      <button type="button" class="btn btn-pink" id="copyBtn">کپی متن سفارش</button>
+      <a class="btn btn-brown" href="https://www.instagram.com/bloomy.beautyshop" target="_blank" rel="noopener">رفتن به دایرکت بلومی</a>
+    </div>
+    <p class="copied-msg" id="copiedMsg">متن سفارش کپی شد؛ حالا در دایرکت پیستش کن 🌸</p>
+  </div>
+</div>
+
+<script>
+var IG = "https://www.instagram.com/bloomy.beautyshop";
+var faNum = function(n){ return String(n).replace(/\d/g, function(d){ return "۰۱۲۳۴۵۶۷۸۹"[d]; }); };
+
+/* ---------- product illustrations (flat, brand palette) ---------- */
+function art(kind, c1, c2){
+  var petal = '<path d="M78 18c4-6 12-7 16-3-1 5-6 9-12 9-2 0-4-2-4-6Z" fill="#d97b8c"/><path d="M70 24c-6-2-12 1-13 6 4 3 10 2 14-2 1-1 1-3-1-4Z" fill="#f0a9ba"/>';
+  var label = '<rect x="34" y="66" width="36" height="26" rx="6" fill="#fffaf2"/><text x="52" y="83" text-anchor="middle" font-size="10" font-weight="700" fill="#4a2410" font-family="inherit">bloomy</text>';
+  var shapes = {
+    tube: '<path d="M36 34h32l4 72a8 8 0 0 1-8 8H40a8 8 0 0 1-8-8l4-72Z" fill="'+c1+'"/><rect x="38" y="20" width="28" height="16" rx="5" fill="'+c2+'"/>'+label,
+    dropper: '<rect x="46" y="14" width="12" height="18" rx="5" fill="'+c2+'"/><rect x="42" y="30" width="20" height="10" rx="3" fill="'+c2+'"/><path d="M34 52a18 12 0 0 1 36 0v52a10 10 0 0 1-10 10H44a10 10 0 0 1-10-10V52Z" fill="'+c1+'"/>'+label,
+    jar: '<rect x="28" y="44" width="48" height="16" rx="7" fill="'+c2+'"/><path d="M26 64h52v34a14 14 0 0 1-14 14H40a14 14 0 0 1-14-14V64Z" fill="'+c1+'"/><rect x="36" y="76" width="32" height="22" rx="6" fill="#fffaf2"/><text x="52" y="91" text-anchor="middle" font-size="9.5" font-weight="700" fill="#4a2410">bloomy</text>',
+    pump: '<path d="M52 14h20a5 5 0 0 1 5 5v4H58v9h-6V14Z" fill="'+c2+'"/><rect x="44" y="32" width="16" height="10" rx="3" fill="'+c2+'"/><path d="M32 56a20 14 0 0 1 40 0v48a10 10 0 0 1-10 10H42a10 10 0 0 1-10-10V56Z" fill="'+c1+'"/>'+label,
+    mascara: '<rect x="42" y="14" width="20" height="44" rx="8" fill="'+c2+'"/><rect x="38" y="58" width="28" height="56" rx="9" fill="'+c1+'"/><text x="52" y="92" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fffaf2">bloomy</text>',
+    compact: '<circle cx="52" cy="76" r="38" fill="'+c2+'"/><circle cx="52" cy="76" r="29" fill="'+c1+'"/><circle cx="52" cy="76" r="17" fill="#f3b7c4"/><path d="M40 66a14 14 0 0 1 10-6" stroke="#fffaf2" stroke-width="4" stroke-linecap="round" fill="none"/>',
+    lipstick: '<path d="M44 16c6-4 14-2 16 4v26H44V16Z" fill="'+c1+'"/><rect x="40" y="46" width="24" height="14" rx="3" fill="#e9c9a8"/><rect x="36" y="60" width="32" height="54" rx="7" fill="'+c2+'"/><text x="52" y="92" text-anchor="middle" font-size="9" font-weight="700" fill="#fffaf2">bloomy</text>',
+    oil: '<rect x="45" y="12" width="14" height="20" rx="6" fill="'+c2+'"/><path d="M36 44h32l4 60a10 10 0 0 1-10 10H42a10 10 0 0 1-10-10l4-60Z" fill="'+c1+'"/>'+label
+  };
+  return '<svg viewBox="0 0 104 132" role="img" aria-hidden="true"><ellipse cx="52" cy="122" rx="30" ry="5" fill="#f0ddc6"/>'+(shapes[kind]||shapes.tube)+petal+'</svg>';
+}
+
+/* ---------- data (sample categories only) ---------- */
+var CATS = [
+  {id:"skin", name:"مراقبت پوست", sub:"ضدآفتاب، سرم و آبرسان", bg:"#fbe3ea", icon:'<svg width="34" height="34" viewBox="0 0 24 24" fill="none"><path d="M12 3.5c3.5 4.3 6 7.6 6 10.6a6 6 0 1 1-12 0C6 11.1 8.5 7.8 12 3.5Z" stroke="#bc4a63" stroke-width="1.9" stroke-linejoin="round"/></svg>'},
+  {id:"face", name:"آرایش صورت", sub:"فوندیشن و ریمل", bg:"#f6e9d7", icon:'<svg width="34" height="34" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="#bc4a63" stroke-width="1.9"/><circle cx="12" cy="12" r="3.4" fill="#f0a9ba"/></svg>'},
+  {id:"lips", name:"لب و گونه", sub:"رژگونه و رژ لب", bg:"#fbe3ea", icon:'<svg width="34" height="34" viewBox="0 0 24 24" fill="none"><path d="M12 20C7 15.8 4.2 12.8 4.2 9.6A4.4 4.4 0 0 1 12 6.4a4.4 4.4 0 0 1 7.8 3.2C19.8 12.8 17 15.8 12 20Z" stroke="#bc4a63" stroke-width="1.9" stroke-linejoin="round"/></svg>'},
+  {id:"hair", name:"مو", sub:"روغن و مراقبت مو", bg:"#f6e9d7", icon:'<svg width="34" height="34" viewBox="0 0 24 24" fill="none"><path d="M6 20c-1.5-5 .5-11 6-14 4-2.2 7-1.8 7-1.8S18.6 8 16 11c-3.2 3.7-7.5 6-10 9Z" stroke="#bc4a63" stroke-width="1.9" stroke-linejoin="round"/><path d="M6 20c2-5 5.5-9 10-12" stroke="#bc4a63" stroke-width="1.9" stroke-linecap="round"/></svg>'}
+];
+
+var PRODUCTS = [
+  {id:1, name:"ضدآفتاب روزانه", cat:"skin", desc:"نمونه دسته ضدآفتاب‌های سبک روزانه", kind:"tube", c1:"#f6c9d4", c2:"#bc4a63"},
+  {id:2, name:"سرم آبرسان", cat:"skin", desc:"نمونه دسته سرم‌های آبرسان و ترمیم‌کننده", kind:"dropper", c1:"#f3b7c4", c2:"#4a2410"},
+  {id:3, name:"کرم مرطوب‌کننده", cat:"skin", desc:"نمونه دسته کرم‌های مرطوب‌کننده روزانه", kind:"jar", c1:"#f6e9d7", c2:"#d97b8c"},
+  {id:4, name:"فوندیشن سبک", cat:"face", desc:"نمونه دسته کرم‌پودرهای سبک و طبیعی", kind:"pump", c1:"#eec39f", c2:"#4a2410"},
+  {id:5, name:"ریمل حجم‌دهنده", cat:"face", desc:"نمونه دسته ریمل‌های حجم‌دهنده", kind:"mascara", c1:"#4a2410", c2:"#bc4a63"},
+  {id:6, name:"رژگونه", cat:"lips", desc:"نمونه دسته رژگونه‌های پودری و کرمی", kind:"compact", c1:"#f0a9ba", c2:"#bc4a63"},
+  {id:7, name:"رژ لب مات", cat:"lips", desc:"نمونه دسته رژ لب‌های مات و ماندگار", kind:"lipstick", c1:"#c94f6d", c2:"#4a2410"},
+  {id:8, name:"روغن مو", cat:"hair", desc:"نمونه دسته روغن‌های مراقبت و درخشش مو", kind:"oil", c1:"#f2d5a7", c2:"#6b3a1e"}
+];
+
+var FAQS = [
+  {q:"محصول‌های بلومی واقعاً اصل‌اند؟", a:"بله؛ همه محصولات بلومی اورجینال و وارداتی‌اند. بلومی را دقیقاً برای همین راه انداختیم که محصول فیک و های‌کپی به پوستت نرسد. درباره اصالت هر محصولی سؤال داشتی، قبل از خرید در دایرکت ازمان بپرس."},
+  {q:"چطور سفارش بدهم؟", a:"سفارش‌ها از دایرکت اینستاگرام بلومی (@bloomy.beautyshop) ثبت می‌شود. محصولت را انتخاب کن، در دایرکت پیام بده و قیمت و موجودی روز را همان‌جا نهایی می‌کنیم."},
+  {q:"به کدام شهرها ارسال دارید؟", a:"فعلاً فقط داخل تهران ارسال داریم. به‌محض اینکه ارسال به شهرهای دیگر را شروع کنیم، در پیج اینستاگرام خبرش را می‌دهیم."},
+  {q:"قیمت‌ها کجا مشخص است؟", a:"این صفحه نسخه نمونه فروشگاه است و قیمت‌هایش نمونه‌اند. برای قیمت و موجودی واقعی هر محصول، در دایرکت پیام بده تا قیمت روز را بگوییم."},
+  {q:"بلومی را چه کسانی اداره می‌کنند؟", a:"بلومی یک تیم دونفره است؛ خودمان محصول‌ها را انتخاب می‌کنیم و خودمان هم پاسخ‌گوی دایرکتیم."}
+];
+
+/* ---------- state ---------- */
+var activeCat = "all";
+var orderList = []; /* product ids, in-memory only */
+
+/* ---------- render categories ---------- */
+var catGrid = document.getElementById("catGrid");
+catGrid.innerHTML = CATS.map(function(c){
+  return '<button type="button" class="cat reveal" data-cat="'+c.id+'" aria-label="دیدن محصولات '+c.name+'">'
+    + '<span class="ic" style="background:'+c.bg+'">'+c.icon+'</span>'
+    + '<b>'+c.name+'</b><span>'+c.sub+'</span></button>';
+}).join("");
+
+/* ---------- render chips + products ---------- */
+var chipsEl = document.getElementById("chips");
+var prodGrid = document.getElementById("prodGrid");
+
+function catName(id){
+  for (var i=0;i<CATS.length;i++) if (CATS[i].id===id) return CATS[i].name;
+  return "";
+}
+function renderChips(){
+  var all = [{id:"all",name:"همه"}].concat(CATS);
+  chipsEl.innerHTML = all.map(function(c){
+    return '<button type="button" class="chip" data-cat="'+c.id+'" aria-pressed="'+(activeCat===c.id)+'">'+c.name+'</button>';
+  }).join("");
+}
+function renderProducts(){
+  var list = PRODUCTS.filter(function(p){ return activeCat==="all" || p.cat===activeCat; });
+  prodGrid.innerHTML = list.map(function(p){
+    var added = orderList.indexOf(p.id) !== -1;
+    return '<article class="prod">'
+      + '<div class="art"><span class="sample-tag">نمونه</span>'+art(p.kind,p.c1,p.c2)+'</div>'
+      + '<div class="body">'
+      +   '<span class="cat-name">'+catName(p.cat)+'</span>'
+      +   '<h3>'+p.name+'</h3>'
+      +   '<p class="desc">'+p.desc+'</p>'
+      +   '<p class="price">قیمت: <b>نمونه</b></p>'
+      +   '<button type="button" class="add-btn'+(added?" added":"")+'" data-add="'+p.id+'">'
+      +     (added ? "در لیست سفارش است ✓" : "افزودن به لیست سفارش")
+      +   '</button>'
+      + '</div></article>';
+  }).join("");
+}
+function setCat(id, scroll){
+  activeCat = id;
+  renderChips(); renderProducts();
+  if (scroll) document.getElementById("products").scrollIntoView({behavior:"smooth"});
+}
+chipsEl.addEventListener("click", function(e){
+  var b = e.target.closest("[data-cat]"); if (b) setCat(b.getAttribute("data-cat"), false);
+});
+catGrid.addEventListener("click", function(e){
+  var b = e.target.closest("[data-cat]"); if (b) setCat(b.getAttribute("data-cat"), true);
+});
+
+/* ---------- order list ---------- */
+var listBar = document.getElementById("listBar");
+var listCount = document.getElementById("listCount");
+var overlay = document.getElementById("overlay");
+var sheetList = document.getElementById("sheetList");
+var copiedMsg = document.getElementById("copiedMsg");
+
+function syncListUI(){
+  listCount.textContent = faNum(orderList.length);
+  listBar.classList.toggle("show", orderList.length > 0);
+  sheetList.innerHTML = orderList.map(function(id){
+    var p = PRODUCTS.filter(function(x){ return x.id===id; })[0];
+    return '<li><b>'+p.name+'</b><span style="color:var(--muted);font-size:.85rem">'+catName(p.cat)+'</span>'
+      + '<button type="button" data-remove="'+p.id+'">حذف</button></li>';
+  }).join("") || '<li><b>لیستت خالی است</b></li>';
+  renderProducts();
+}
+prodGrid.addEventListener("click", function(e){
+  var b = e.target.closest("[data-add]"); if (!b) return;
+  var id = Number(b.getAttribute("data-add"));
+  var i = orderList.indexOf(id);
+  if (i === -1) orderList.push(id); else orderList.splice(i,1);
+  syncListUI();
+});
+sheetList.addEventListener("click", function(e){
+  var b = e.target.closest("[data-remove]"); if (!b) return;
+  var id = Number(b.getAttribute("data-remove"));
+  orderList = orderList.filter(function(x){ return x !== id; });
+  syncListUI();
+  if (!orderList.length) closeSheet();
+});
+function openSheet(){ overlay.classList.add("show"); copiedMsg.classList.remove("show"); }
+function closeSheet(){ overlay.classList.remove("show"); }
+document.getElementById("openSheet").addEventListener("click", openSheet);
+document.getElementById("closeSheet").addEventListener("click", closeSheet);
+overlay.addEventListener("click", function(e){ if (e.target === overlay) closeSheet(); });
+document.addEventListener("keydown", function(e){ if (e.key === "Escape") closeSheet(); });
+
+document.getElementById("copyBtn").addEventListener("click", function(){
+  var lines = orderList.map(function(id, i){
+    var p = PRODUCTS.filter(function(x){ return x.id===id; })[0];
+    return faNum(i+1) + ". " + p.name + " (" + catName(p.cat) + ")";
+  });
+  var text = "سلام بلومی 🌸\nبرای سفارش این محصول‌ها پیام می‌دم:\n" + lines.join("\n")
+    + "\nممنون می‌شم قیمت و موجودی روز رو بگید.";
+  function done(){ copiedMsg.classList.add("show"); }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done, function(){ fallbackCopy(text); done(); });
+  } else { fallbackCopy(text); done(); }
+});
+function fallbackCopy(text){
+  var ta = document.createElement("textarea");
+  ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand("copy"); } catch(e){}
+  document.body.removeChild(ta);
+}
+
+/* ---------- faq ---------- */
+document.getElementById("faqList").innerHTML = FAQS.map(function(f, i){
+  return '<div class="faq-item'+(i===0?" open":"")+'">'
+    + '<button type="button" class="faq-q" aria-expanded="'+(i===0)+'">'+f.q
+    + '<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>'
+    + '<div class="faq-a">'+f.a+'</div></div>';
+}).join("");
+document.getElementById("faqList").addEventListener("click", function(e){
+  var q = e.target.closest(".faq-q"); if (!q) return;
+  var item = q.parentElement;
+  var wasOpen = item.classList.contains("open");
+  var items = document.querySelectorAll(".faq-item");
+  for (var i=0;i<items.length;i++){
+    items[i].classList.remove("open");
+    items[i].querySelector(".faq-q").setAttribute("aria-expanded","false");
+  }
+  if (!wasOpen){ item.classList.add("open"); q.setAttribute("aria-expanded","true"); }
+});
+
+/* ---------- reveal ---------- */
+renderChips(); renderProducts(); syncListUI();
+if ("IntersectionObserver" in window) {
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if (en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); }
+    });
+  }, {threshold:.12});
+  document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
+} else {
+  document.querySelectorAll(".reveal").forEach(function(el){ el.classList.add("in"); });
+}
+</script>
+</body>
+</html>

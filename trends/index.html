@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>ترندهای بلومی</title>
+<style>
+@font-face{font-family:"Dana";src:url(assets/Dana-Medium.ttf) format("truetype");font-weight:400 900;font-display:swap}
+:root{
+  --bg:#fbf3ec; --surface:#fffaf5; --surface2:#f6e7da; --ink:#4a2c20; --ink2:#7d5a4a;
+  --rose:#c25e7c; --rose-soft:#f3d3dc; --pink:#e8a2b4; --brown:#5c3a2e; --line:#ecd9c8;
+  --good:#4e7d5a; --warn:#b06a1e; --bad:#b03a48; --chip:#f7e3d3;
+  --shadow:0 10px 30px rgba(92,58,46,.10);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#221410;--surface:#2e1c15;--surface2:#3a251b;--ink:#f6e7da;--ink2:#cfae9c;
+  --rose:#eda9bc;--rose-soft:#4a2a33;--pink:#d98aa0;--brown:#e9cdb9;--line:#4a3226;
+  --good:#9cc7a8;--warn:#e8b877;--bad:#f0a0aa;--chip:#3d281c;--shadow:0 10px 30px rgba(0,0,0,.35)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Dana",Tahoma,system-ui,sans-serif;line-height:1.9;font-size:16px;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.wrap{max-width:1060px;margin:0 auto;padding:0 18px 70px}
+button{font-family:inherit;min-height:40px;cursor:pointer}
+a{color:var(--rose)}
+.en{direction:ltr;unicode-bidi:embed;font-size:.94em}
+h1,h2,h3{line-height:1.5;margin:0}
+p{margin:0}
+
+/* hero */
+.hero{position:relative;border-radius:0 0 34px 34px;overflow:hidden;margin:0 -18px}
+.hero img{width:100%;height:min(52vw,430px);object-fit:cover;object-position:center;display:block;transform:scaleX(-1)}
+.hero-text{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:26px clamp(20px,5vw,54px);max-width:640px}
+.hero .kicker{color:var(--rose);font-weight:700;font-size:.92rem}
+.hero h1{font-size:clamp(1.7rem,5.2vw,2.9rem);color:#4a2c20;margin:6px 0 8px}
+.hero .sub{color:#6d4634;font-size:clamp(.95rem,2.4vw,1.08rem);max-width:30em}
+.hero .date{margin-top:14px;display:inline-flex;align-self:flex-start;background:rgba(255,250,245,.85);border:1px solid #ecd9c8;color:#7d5a4a;
+  border-radius:999px;padding:3px 14px;font-size:.86rem}
+@media (max-width:640px){.hero img{height:340px;object-position:28% center}.hero-text{justify-content:flex-start;padding-top:30px;max-width:86%}.hero .sub{display:none}.hero .date{font-size:.8rem;white-space:nowrap}}
+
+/* verdict */
+.verdict{margin-top:26px;background:var(--brown);color:#fdf3ea;border-radius:24px;padding:26px clamp(20px,4vw,36px);box-shadow:var(--shadow)}
+@media (prefers-color-scheme:dark){.verdict{background:#3d251a;color:#f6e7da}}
+.verdict h2{font-size:clamp(1.25rem,3.4vw,1.7rem)}
+.verdict h2 em{font-style:normal;color:var(--pink)}
+.verdict p{margin-top:10px;opacity:.94}
+.verdict .formula{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;align-items:center}
+.verdict .formula span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:4px 16px;font-weight:700}
+.verdict .formula i{font-style:normal;opacity:.7}
+.conf{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;font-size:.88rem}
+.conf span{border:1px dashed rgba(255,255,255,.4);border-radius:12px;padding:4px 12px}
+
+/* nav */
+nav.toc{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);
+  margin:22px -18px 0;padding:10px 18px;display:flex;flex-wrap:wrap;gap:8px}
+nav.toc::-webkit-scrollbar{display:none}
+nav.toc a{flex:0 0 auto;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);
+  border-radius:999px;padding:7px 16px;font-size:.92rem;min-height:40px;display:inline-flex;align-items:center}
+nav.toc a:hover{border-color:var(--pink)}
+
+section{margin-top:52px;scroll-margin-top:76px}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:6px}
+.sec-head .no{font-size:2rem;font-weight:900;color:var(--pink);line-height:1}
+.sec-head h2{font-size:clamp(1.35rem,3.6vw,1.85rem)}
+.sec-lead{color:var(--ink2);max-width:46em;margin-bottom:20px}
+.src{font-size:.82rem;color:var(--ink2)}
+.src a{color:var(--ink2);text-decoration:underline dotted}
+
+/* chart */
+.chart{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:22px clamp(16px,3.5vw,30px);box-shadow:var(--shadow)}
+.chart h3{font-size:1.05rem;margin-bottom:4px}
+.bar-row{display:grid;grid-template-columns:minmax(120px,210px) 1fr 64px;gap:12px;align-items:center;padding:7px 0;border-bottom:1px dashed var(--line)}
+.bar-row:last-of-type{border-bottom:none}
+.bar-row .lbl{font-size:.93rem}
+.bar-row .lbl small{display:block;color:var(--ink2);font-size:.78rem;line-height:1.5}
+.track{height:16px;background:var(--surface2);border-radius:999px;overflow:hidden}
+.fill{height:100%;width:0;border-radius:999px;background:linear-gradient(to left,var(--pink),var(--rose));transition:width 1s ease}
+.fill.brown{background:linear-gradient(to left,#c99b7d,var(--brown))}
+@media (prefers-color-scheme:dark){.fill.brown{background:linear-gradient(to left,#a97c5f,#e9cdb9)}}
+.bar-row .val{font-weight:900;color:var(--rose);text-align:left;direction:ltr}
+@media (max-width:560px){.bar-row{grid-template-columns:1fr 58px}.bar-row .track{grid-column:1/-1;order:3}}
+
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow)}
+.card .tag{display:inline-block;background:var(--rose-soft);color:var(--rose);border-radius:999px;padding:1px 12px;font-size:.8rem;font-weight:700}
+.card h3{margin:10px 0 6px;font-size:1.12rem}
+.card p{color:var(--ink2);font-size:.95rem}
+.card .warn{margin-top:12px;background:var(--chip);border-radius:14px;padding:10px 14px;font-size:.9rem;color:var(--ink)}
+.card .warn b{color:var(--warn)}
+
+/* tabs + winners */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.tabs button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 18px;font-size:.94rem}
+.tabs button[aria-pressed="true"]{background:var(--rose);border-color:var(--rose);color:#fff;font-weight:700}
+.win{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.win .card{padding:18px 20px}
+.win h3{margin:0 0 10px;font-size:1rem;color:var(--rose)}
+.rank{display:flex;gap:10px;align-items:baseline;padding:5px 0;border-bottom:1px dashed var(--line);font-size:.95rem}
+.rank:last-child{border-bottom:none}
+.rank .n{flex:0 0 26px;height:26px;border-radius:50%;background:var(--chip);display:inline-flex;align-items:center;justify-content:center;font-weight:900;font-size:.85rem;align-self:center}
+.rank .n.first{background:var(--rose);color:#fff}
+.rank .md{color:var(--ink2);font-size:.85rem}
+.core{margin-top:16px;background:var(--rose-soft);border-radius:18px;padding:16px 20px}
+.core b{color:var(--rose)}
+
+/* iran */
+.duel{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:640px){.duel{grid-template-columns:1fr}}
+.duel .card{text-align:center;padding:26px 20px}
+.duel .big{font-size:2.4rem;font-weight:900;line-height:1.3}
+.duel .a .big{color:var(--good)} .duel .b .big{color:var(--bad)}
+.duel p{font-size:.92rem}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:14px}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px}
+.step .n{width:36px;height:36px;border-radius:50%;background:var(--brown);color:#fdf3ea;display:flex;align-items:center;justify-content:center;font-weight:900;margin-bottom:10px}
+@media (prefers-color-scheme:dark){.step .n{color:#2e1c15}}
+.step h3{font-size:1.02rem;margin-bottom:4px}
+.step p{color:var(--ink2);font-size:.93rem}
+.alert{margin-top:14px;border:1.5px dashed var(--warn);border-radius:18px;padding:16px 20px;background:var(--surface)}
+.alert b{color:var(--warn)}
+ul.tight{margin:8px 0 0;padding-inline-start:20px;color:var(--ink2);font-size:.95rem}
+ul.tight li{margin:4px 0}
+
+/* content formats */
+.fmt{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.fmt .card{text-align:center}
+.fmt .dur{font-size:1.5rem;font-weight:900;color:var(--rose)}
+.rhythm{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.rhythm div{flex:1 1 150px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px;text-align:center}
+.rhythm b{display:block;font-size:1.35rem;color:var(--brown)}
+
+/* winter */
+.routine{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.routine .card h3{margin-top:0}
+
+/* opportunities */
+.opp{display:flex;flex-direction:column;gap:12px}
+.opp article{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:18px 20px;display:flex;gap:16px;box-shadow:var(--shadow)}
+.opp article.top{border:1.5px solid var(--pink);background:linear-gradient(to left,var(--rose-soft),var(--surface) 55%)}
+.opp .rankno{flex:0 0 44px;height:44px;border-radius:14px;background:var(--chip);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.15rem;color:var(--brown)}
+.opp article.top .rankno{background:var(--rose);color:#fff}
+.opp h3{font-size:1.05rem}
+.opp .why{color:var(--ink2);font-size:.93rem;margin-top:2px}
+.hook{margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.hook q{background:var(--chip);border-radius:12px;padding:6px 14px;font-weight:700;quotes:"«" "»"}
+.copy{border:1px solid var(--line);background:transparent;color:var(--rose);border-radius:999px;padding:4px 16px;font-size:.88rem}
+.copy:hover{border-color:var(--pink)}
+.opp .cat{font-size:.78rem;color:var(--rose);font-weight:700}
+
+/* caveats + sources */
+.caveat{background:var(--surface2);border-radius:22px;padding:22px clamp(18px,3.5vw,30px)}
+.caveat ul{margin:0;padding-inline-start:20px}
+.caveat li{margin:6px 0;color:var(--ink2)}
+.caveat li b{color:var(--ink)}
+.sources{font-size:.88rem;color:var(--ink2)}
+.sources li{margin:5px 0;word-break:break-word}
+footer{margin-top:56px;text-align:center;color:var(--ink2);font-size:.9rem}
+footer .petal{color:var(--pink);font-size:1.3rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <img src="assets/hero.webp" alt="تصویرسازی سرم، کرم مرطوب‌کننده، ضدآفتاب، تینت لب و رژگونه در کنار گل صدتومانی صورتی">
+  <div class="hero-text">
+    <p class="kicker">گزارش تحقیق برای بلومی 🌸</p>
+    <h1>الان مردم درباره‌ی چی حرف می‌زنن؟</h1>
+    <p class="sub">ترندهای آرایشی و مراقبت پوست در اواخر ۲۰۲۶؛ از مواد و برندهای پرفروش کره تا دغدغه‌ی فیک و قیمت در ایران، و اینکه بلومی از هرکدام چه استفاده‌ای می‌تواند بکند.</p>
+    <span class="date">بررسی: ۲۶ دسامبر ۲۰۲۶ · منابع در انتهای صفحه</span>
+  </div>
+</header>
+
+<div class="verdict">
+  <h2>جهت اصلی بازار: <em>ترمیم سد پوستی + آبرسانی + ضدپیری ملایم</em> — نه اکتیوهای خشن</h2>
+  <p>PDRN پرسر‌وصداترین ماده‌ی کره‌ای است، اما فروش واقعی در کره به نفع سرم هیالورونیک، کرم سد پوستی، ضدآفتاب سبک، تینت لب و بالم گونه است. در ایران مسئله‌ی مرکزی «اعتماد» است: قیمت‌های جهشی و کالای «طرح/مسترکوالیتی» که علناً فروخته می‌شود.</p>
+  <div class="formula">
+    <span>اثبات اصالت قابل‌مشاهده</span><i>+</i>
+    <span>روتین ساده‌ی زمستانی تهران</span><i>+</i>
+    <span>دمو واقعی بدون فیلتر</span>
+  </div>
+  <div class="conf">
+    <span>اعتماد به ترند جهانی و K-beauty: متوسط تا بالا</span>
+    <span>اعتماد به داده‌ی ایران: متوسط — آمارها با هم نمی‌خوانند</span>
+  </div>
+</div>
+
+<nav class="toc" aria-label="بخش‌های گزارش">
+  <a href="#talk">حرف‌های الان</a>
+  <a href="#winners">پرفروش‌های کره</a>
+  <a href="#iran">ایران و اعتماد</a>
+  <a href="#content">فرمت محتوا</a>
+  <a href="#winter">زمستان تهران</a>
+  <a href="#opps">۱۰ فرصت بلومی</a>
+  <a href="#unknowns">نامشخص‌ها</a>
+</nav>
+
+<section id="talk">
+  <div class="sec-head"><span class="no">۱</span><h2>الان درباره‌ی چه حرف می‌زنند؟</h2></div>
+  <p class="sec-lead">گزارش رسمی ترند زیبایی Pinterest در ۶ اکتبر ۲۰۲۶ نشان می‌دهد جست‌وجوها به سمت سد پوستی سالم، مراقبت بدن و پوست سر، و آرایش گونه‌محور رفته‌اند. این آمار جهانی است، نه ایران؛ برای جهت محتوا خوب است، نه پیش‌بینی فروش تهران.</p>
+
+  <div class="chart" id="pinChart">
+    <h3>رشد جست‌وجو در Pinterest — گزارش ترند زیبایی ۲۰۲۶</h3>
+    <p class="src">منبع: <a href="https://newsroom.pinterest.com/en-sg/news/beauty-trend-report-2026/" target="_blank" rel="noopener">Pinterest Newsroom، ۶ اکتبر ۲۰۲۶</a></p>
+    <div id="bars" style="margin-top:12px"></div>
+  </div>
+
+  <div class="grid" style="margin-top:16px">
+    <article class="card">
+      <span class="tag">ستاره‌ی K-beauty، با احتیاط</span>
+      <h3><span class="en">PDRN</span>؛ قلاب توجه، نه معجزه</h3>
+      <p>از تزریق‌های کره‌ای آمده و برندهایی مثل <span class="en">Medicube</span> آن را با نیاسینامید، پپتید، سرامید و سنتلا ترکیب می‌کنند. واژگانش وارد کپی فروش فارسی هم شده؛ مثلاً «رتینال شات PDRN» با رتینال ۰٫۱٪ و PDRN ۰٫۱٪ در یک فروشگاه فارسی عرضه شده است.</p>
+      <p class="warn"><b>احتیاط:</b> مجله‌ی <span class="en">Allure</span> (۲۷ نوامبر ۲۰۲۶) می‌نویسد هنوز روشن نیست چقدر از فواید تزریق به محصولات موضعی منتقل می‌شود. سرم PDRN را مثل تزریق نفروشید؛ صداقت همین‌جا تمایز بلومی است.</p>
+    </article>
+    <article class="card">
+      <span class="tag">خط پایه‌ی جدید</span>
+      <h3>سد پوستی، قبل از هر اکتیوی</h3>
+      <p>تحلیل ترکیبات ۱۶ محصول وایرال کره‌ای ۲۰۲۶ سه روند را خلاصه می‌کند: وسواس سد پوستی (سرامید، پانتنول، سنتلا)، ضدلک چندعاملی (نیاسینامید + ترانگزامیک + آلفا آربوتین + مشتق ویتامین C) و ضدپیری ملایم.</p>
+      <p class="src" style="margin-top:10px">منبع: <a href="https://tinycosmeticsdp.com/en/article/trending-korean-cosmetics-2026-inci-analysis-pdrn-reviews/" target="_blank" rel="noopener">تحلیل INCI محصولات کره‌ای ۲۰۲۶</a></p>
+    </article>
+    <article class="card">
+      <span class="tag">ضدپیری ملایم</span>
+      <h3>رتینال و پپتید، جای رتینول خشن</h3>
+      <p>رتینال لیپوزومی/کپسوله، پپتیدهای نسل جدید و باکوچیول جای رتینول کلاسیک را می‌گیرند؛ ترانگزامیک، اکتویین، پست‌بیوتیک و سرامید چندگانه هم در فهرست مواد ترند آگوست ۲۰۲۶ تکرار می‌شوند.</p>
+      <p class="src" style="margin-top:10px">منبع: <a href="https://www.moesgroup.com/post/top-10-trending-skincare-ingredients-august-2026/" target="_blank" rel="noopener">جمع‌بندی مواد ترند، آگوست ۲۰۲۶</a> (منبع تجاری)</p>
+    </article>
+    <article class="card">
+      <span class="tag">روزانه، نه فقط تابستان</span>
+      <h3>SPF سبک و سرمی</h3>
+      <p>ضدآفتاب برنده‌ی کره در ۲۰۲۶ بافت سرمی و سبک دارد و زیر آرایش می‌نشیند؛ یعنی پیام «زمستان هم ضدآفتاب» هم ترند است، هم نیاز واقعی تهران.</p>
+    </article>
+    <article class="card">
+      <span class="tag">اسکین‌فیکیشن</span>
+      <h3>بدن و پوست سر هم روتین گرفتند</h3>
+      <p>ترند «Skinvested» پینترست مراقبت را به بدن و پوست سر گسترش می‌دهد؛ نمایشگاه Cosmoprof لاس‌وگاس ۲۰۲۶ هم سلامت پوست سر، ضدآفتاب چندکاره و «طول عمر مو» را از ترندهای اصلی می‌داند.</p>
+      <p class="src" style="margin-top:10px">منبع: <a href="https://www.bradfordlabs.com/cosmoprof-lasvegas-2026/" target="_blank" rel="noopener">Cosmoprof Las Vegas 2026</a></p>
+    </article>
+    <article class="card">
+      <span class="tag">آرایش</span>
+      <h3>گونه‌ی برجسته، پوست ابری، لب محو</h3>
+      <p>رژگونه‌ی هلویی و رز خاکی، پوست «ابری» (cloud skin)، لب محو/براق و آرایش یخی (frosted) در جست‌وجوهای پینترست رشد کرده‌اند؛ نمودارش را بالا می‌بینید.</p>
+    </article>
+  </div>
+</section>
+
+<section id="winners">
+  <div class="sec-head"><span class="no">۲</span><h2>در کره واقعاً چه می‌خرند؟</h2></div>
+  <p class="sec-lead">قوی‌ترین داده‌ی فروش موجود، جوایز <span class="en">Olive Young 2026</span> است: اعلام ۲۹ نوامبر ۲۰۲۶، بر اساس بیش از ۱۹۰ میلیون رکورد خرید از ژوئیه‌ی ۲۰۲۵ تا ژوئن ۲۰۲۶، با ۱۵۸ محصول در ۳۸ دسته. رتبه‌های برتر هر دسته:</p>
+
+  <div class="tabs" role="group" aria-label="فیلتر دسته‌ها">
+    <button data-filter="all" aria-pressed="true">همه</button>
+    <button data-filter="skin" aria-pressed="false">مراقبت پوست</button>
+    <button data-filter="makeup" aria-pressed="false">آرایش و لب</button>
+    <button data-filter="body" aria-pressed="false">بدن و مو</button>
+  </div>
+
+  <div class="win" id="winGrid"></div>
+
+  <div class="core">
+    <b>هسته‌ی قابل‌فروش برای بلومی:</b> آبرسان هیالورونیک + کرم سرامیدی + ضدآفتاب سرمی + تینت/بالم لب + بالم گونه.
+    PDRN قلاب توجه است، نه لزوماً پرفروش‌ترین.
+    <span class="src">منابع: <a href="https://themonodist.com/olive-young-awards-2026/" target="_blank" rel="noopener">The Monodist</a> و <a href="https://seoulunfiltered.com/blog/olive-young-awards-2026/" target="_blank" rel="noopener">Seoul Unfiltered</a> — گزارش‌های ثانویه‌ی هم‌خوان از جوایز Olive Young 2026</span>
+  </div>
+</section>
+
+<section id="iran">
+  <div class="sec-head"><span class="no">۳</span><h2>ایران: مسئله‌ی اول، اعتماد است</h2></div>
+  <p class="sec-lead">مشتری ایرانی با دو بازار روبه‌روست: اصلِ گران در برابر «طرح» ارزانِ بی‌پرده. فروشگاه‌های فارسی علناً «طرح کیکو» و «طرح شیگلم (مستر کوالیتی)» می‌فروشند. بلومی نباید با قیمت طرح رقابت کند؛ باید تفاوت را قابل‌دیدن کند.</p>
+
+  <div class="grid" style="margin-bottom:16px">
+    <article class="card">
+      <span class="tag">نمونه قیمت، یک فروشگاه</span>
+      <h3><span class="en">SHEGLAM</span> اصل در ایران</h3>
+      <p>فروشگاه افرا مارکت (به‌روزرسانی حدود ۲۴ دسامبر ۲۰۲۶) شیگلم را از پرفروش‌های ایران می‌خواند و درباره‌ی نمونه‌ی تقلبی و چک‌کردن بچ‌نامبر هشدار می‌دهد. قیمت‌های نمونه‌ی همان صفحه:</p>
+      <ul class="tight">
+        <li>رژگونه‌ی مایع <span class="en">Love Cake</span>: حدود ۲٬۲۶۲٬۰۰۰ تومان</li>
+        <li>پرایمر <span class="en">Good Grip</span>: حدود ۲٬۷۲۶٬۰۰۰ تومان</li>
+      </ul>
+      <p class="src" style="margin-top:8px">ادعای فروشنده؛ قیمت‌ها با ارز جابه‌جا می‌شوند و قبل از انتشار باید دوباره چک شوند. <a href="https://afra-market.ir/sheglam-makeup-buying-guide-and-prices" target="_blank" rel="noopener">افرا مارکت</a></p>
+    </article>
+    <article class="card">
+      <span class="tag">سیگنال رقابتی</span>
+      <h3>بازار «طرح» علنی است</h3>
+      <p>هم‌زمان، فروشگاه‌های فارسی دیگر «طرح کیکو»، «طرح شیگلم (مستر کوالیتی)» و لیپ‌گلاس کیکو ۴۴ «مستر» را با قیمت‌های بسیار پایین‌تر می‌فروشند. رئیس اتحادیه‌ی تهران (۳ آذر ۱۴۰۵) ممنوعیت واردات از ۱۳۹۷ و قاچاق را مسئله‌ی اصلی می‌داند و وابستگی قیمت به ارز را تصریح می‌کند.</p>
+      <p class="src" style="margin-top:8px"><a href="https://seriracosmetic.com/" target="_blank" rel="noopener">Serira</a> · <a href="https://madamino.com/" target="_blank" rel="noopener">Madamino</a> · <a href="https://otaghasnaftehran.ir/%d9%88%d8%a7%d8%b1%d8%af%d8%a7%d8%aa-%d9%87%d9%88%d8%b4%d9%85%d9%86%d8%af-%d9%85%d8%a7%d9%86%d8%b9%db%8c-%d8%a8%d8%b1%d8%a7%db%8c-%da%af%d8%b3%d8%aa%d8%b1%d8%b4-%da%a9%d8%a7%d9%84%d8%a7%d9%87%d8%a7/" target="_blank" rel="noopener">اتاق اصناف تهران</a></p>
+    </article>
+  </div>
+
+  <h3 style="margin-bottom:12px">سهم کالای فیک چقدر است؟ آمارها نمی‌خوانند</h3>
+  <div class="duel">
+    <article class="card a">
+      <p class="big">۱۰ تا ۲۰٪</p>
+      <p>برآورد گزارش بازار <span class="en">IndexBox 2026</span> از سهم کالای تقلبی/ثبت‌نشده در بازار غیررسمی؛ نوسان قیمت وارداتی را هم گاه بیش از ۳۰ تا ۴۰٪ در سال می‌داند. (برآورد تجاری)</p>
+    </article>
+    <article class="card b">
+      <p class="big">حدود ۹۵٪</p>
+      <p>ادعای نایب‌رئیس اتحادیه‌ی لوازم آرایشی در خبرفوری، همراه با افت ۷۰٪ فروش و محصول یک‌میلیون‌تومانی ۱۴۰۴ که به حدود ۲٫۸ میلیون رسیده است.</p>
+    </article>
+  </div>
+  <p class="alert"><b>نتیجه برای محتوا:</b> هیچ‌کدام روش نمونه‌گیری شفاف ندارند؛ در پست‌های بلومی عدد قطعی برای سهم فیک نگویید. به‌جای آمار، اثبات نشان بدهید.</p>
+
+  <h3 style="margin:28px 0 4px">ابزار اعتماد را آموزش بدهید</h3>
+  <p class="sec-lead" style="margin-bottom:14px">سه چک با هم، نه یکی به‌تنهایی:</p>
+  <div class="steps">
+    <article class="step">
+      <span class="n">۱</span>
+      <h3>برچسب اصالت TTAC</h3>
+      <p>برچسب زرد اصالت: کد ۱۶ رقمی زیر اسکرچ به ۲۰۰۰۸۸۲۲ پیامک شود، یا UID بیست‌رقمی در <span class="en">ttac.ir</span> یا اپ TTAC وارد شود. پاسخ باید نام کالا، تاریخ انقضا و واردکننده را نشان دهد.</p>
+    </article>
+    <article class="step">
+      <span class="n">۲</span>
+      <h3>بچ‌کد جعبه و بدنه</h3>
+      <p>بچ‌کد روی جعبه و بدنه‌ی محصول باید یکی باشد و تاریخ تولیدش در <span class="en">CheckFresh</span> یا <span class="en">CheckCosmetic</span> دیده شود.</p>
+    </article>
+    <article class="step">
+      <span class="n">۳</span>
+      <h3>قیمت و نشانه‌های خطر</h3>
+      <p>قیمت یک‌چهارم قیمت دلاری برند، نشانه‌ی خطر است. بارکد هم سند اصالت نیست.</p>
+    </article>
+  </div>
+  <div class="alert">
+    <b>دو احتیاط مهم:</b>
+    <ul class="tight">
+      <li>بچ‌کد به‌تنهایی اثبات نیست؛ های‌کپی‌ها بچ‌کد واقعی را کپی می‌کنند. نبودن برند کره‌ای در CheckFresh هم به‌معنای فیک‌بودن نیست (پوشش آن محدود به برندهای بزرگ اروپایی/آمریکایی است) و نبود سلفون لزوماً فیک نیست.</li>
+      <li>اگر کالای بلومی واردات رسمی با برچسب TTAC نیست (مثلاً مسافری)، نباید وانمود شود TTAC دارد؛ شفافیت منبع + بچ‌کد + انقضا + ضمانت مرجوعی جای آن را می‌گیرد.</li>
+    </ul>
+    <p class="src" style="margin-top:8px">منابع: <a href="https://tyanaco.ir/blog/product-authenticity-barcode-search-methods/" target="_blank" rel="noopener">راهنمای TTAC</a> · <a href="https://hadisarayeshi.shop/blog/edu/%d8%b1%d8%a7%d9%86%d9%85%d8%a7%db%8c-%d8%b2%db%8c%d8%a8%d8%a7%db%8c%db%8c-%d9%88-%d8%a7%d8%b1%d8%a7%db%8c%d8%b4/%d8%aa%d8%b4%d8%ae%db%8c%d8%b5-%d9%84%d9%88%d8%a7%d8%b2%d9%85-%d8%a2%d8%b1%d8%a7%db%8c%d8%b4%db%8c-%d8%a7%d8%b5%d9%84/" target="_blank" rel="noopener">راهنمای تشخیص اصل، ۱۸ دسامبر ۲۰۲۶</a></p>
+  </div>
+</section>
+
+<section id="content">
+  <div class="sec-head"><span class="no">۴</span><h2>فرمت محتوای اینستاگرام</h2></div>
+  <p class="sec-lead">راهنمای تخصصی ریلز مراقبت پوست (به‌روزرسانی دسامبر ۲۰۲۶) ستون‌ها را این‌طور می‌چیند: بافت و سواچ، روتین و نحوه‌ی مصرف، آموزش ماده، اثبات واقعی، پشت صحنه و بسته‌بندی، پاسخ به کامنت و دایرکت. هوک دو ثانیه‌ی اول باید تصویری باشد: بافت روی پوست واقعی، با نور واقعی، بدون فیلتر؛ یک ایده در هر ریلز، زیر یک دقیقه.</p>
+
+  <div class="rhythm">
+    <div><b>۳ تا ۵</b>ریلز در هفته</div>
+    <div><b>بیشتر روزها</b>استوری</div>
+    <div><b>۱</b>کاروسل در هفته</div>
+    <div><b>معیار درست</b>اشتراک در دایرکت، ذخیره و رسیدن به غیرفالوئر — نه فقط لایک</div>
+  </div>
+
+  <div class="fmt">
+    <article class="card"><p class="dur">۵ تا ۱۲ ثانیه</p><h3>تست بافت</h3><p>سواچ و بافت روی پوست واقعی، بدون فیلتر</p></article>
+    <article class="card"><p class="dur">۱۰ تا ۲۰ ثانیه</p><h3>«چطور بزنم»</h3><p>مقدار، ترتیب و روش مصرف یک محصول</p></article>
+    <article class="card"><p class="dur">۲۰ تا ۴۵ ثانیه</p><h3>روتین GRWM</h3><p>روتین کامل صبح یا شب، قدم‌به‌قدم</p></article>
+    <article class="card"><p class="dur">۸ تا ۲۰ ثانیه</p><h3>آنباکس و بسته‌بندی</h3><p>بار جدید و سفارش تهران، با انقضا در قاب</p></article>
+    <article class="card"><p class="dur">پاسخ مستقیم</p><h3>جواب کامنت و دایرکت</h3><p>سؤال واقعی مشتری، جواب کوتاه و روشن</p></article>
+  </div>
+
+  <div class="alert" style="margin-top:16px">
+    <b>احتیاط‌های سیاستی متا</b> (خلاصه‌ی منابع ثانویه، دسامبر ۲۰۲۶؛ قبل از تبلیغ پولی دوباره بررسی شود):
+    <ul class="tight">
+      <li>قبل/بعد آرایشی در تبلیغات برای مخاطب ۱۸+ مجاز گزارش شده، اما بدون تحقیر ظاهر، بدون وعده‌ی نتیجه در زمان مشخص، بدون فیلتر و رتوش؛ همان نور و زاویه و نتیجه‌ی معمول، نه بهترین مورد.</li>
+      <li>ادعای درمانی («درمان آکنه/اگزما»، «پاک‌کردن لک در ۳ روز»، «بهتر از بوتاکس») ریسک ادعای دارویی و رد تبلیغ دارد. زبان امن: «پوست نرم‌تر/مرطوب‌تر به نظر می‌رسد».</li>
+      <li>اگر به اینفلوئنسر پول یا محصول هدیه داده شده، برچسب Paid partnership لازم است.</li>
+      <li>مقایسه‌ی «اصل ما در برابر فیک فلان فروشگاه» با نام‌بردن رقیب ریسک حقوقی دارد؛ «طرح» را کلی و آموزشی نشان بدهید، بدون نام فروشگاه.</li>
+      <li>برای سفارش دایرکتی تهران، لایو پرسش‌وپاسخ + استوری موجودی + هایلایت «اصل یا فیک؟ / ارسال تهران / مرجوعی» عملی‌تر از اتکا به Shop اینستاگرام است.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="winter">
+  <div class="sec-head"><span class="no">۵</span><h2>زمستان تهران</h2></div>
+  <p class="sec-lead">هوای سرد و خشک بیرون، گرمای خشک بخاری و شوفاژ، آلودگی و فضای بسته‌ی گرم، سد پوست را ضعیف می‌کنند. روتین زمستانی ساده و قابل‌فروش:</p>
+  <div class="routine">
+    <article class="card"><h3>شوینده‌ی ملایم کرمی</h3><p>شست‌وشوی خشن در زمستان سد پوست را بیشتر می‌شکند.</p></article>
+    <article class="card"><h3>کرم یا بالم غلیظ‌تر</h3><p>به‌جای لوسیون سبک؛ سرامید و پانتنول دوست سد پوست‌اند.</p></article>
+    <article class="card"><h3>ضدآفتاب، حتی ابری</h3><p>طیف گسترده با SPF حداقل ۳۰، حتی در زمستان و روزهای ابری.</p></article>
+    <article class="card"><h3>بالم لب، چندبار در روز</h3><p>لب‌ها غده‌ی چربی ندارند و اول ترک می‌خورند؛ لیس‌زدن بدترش می‌کند.</p></article>
+    <article class="card"><h3>اکتیو کمتر</h3><p>دفعات رتینول و اسیدها را در زمستان کم کنید؛ تحمل پوست کمتر است.</p></article>
+    <article class="card"><h3>مو و پوست سر</h3><p>خشکی، وز و الکتریسیته‌ی ساکن: شست‌وشوی کمتر، نرم‌کننده همیشه، ماسک یا روغن هفتگی، پوشش سر بیرون.</p></article>
+  </div>
+  <p class="src" style="margin-top:12px">منابع: <a href="https://hairskinnasim.ir/%D9%85%D9%82%D8%A7%D9%84%D8%A7%D8%AA/%D9%85%D8%B1%D8%A7%D9%81%D8%A8%D8%AA-%D9%BE%D9%88%D8%B3%D8%AA-%D8%AF%D8%B1-%D8%B2%D9%85%D8%B3%D8%AA%D8%A7%D9%86" target="_blank" rel="noopener">راهنمای فارسی مراقبت پوست زمستان</a> (با ارجاع به انجمن پوست آمریکا) · <a href="https://drasadian.com/blog/%D9%BE%D9%88%D8%B3%D8%AA-%D8%AE%D8%B4%DA%A9-%D8%AF%D8%B1-%D8%B3%D8%B1%D9%85%D8%A7-%D8%B1%D9%88%D8%AA%DB%8C%D9%86-%D9%85%D8%B1%D8%A7%D9%81%D8%AA-%D8%B2%D9%85%D8%B3%D8%AA%D8%A7%D9%86%DB%8C/" target="_blank" rel="noopener">راهنمای پزشک فارسی</a> · <a href="https://drnishitaranka.com/blogs/winter-skin-hair-care/" target="_blank" rel="noopener">مو و پوست زمستان، ۱۷ نوامبر ۲۰۲۶</a></p>
+</section>
+
+<section id="opps">
+  <div class="sec-head"><span class="no">۶</span><h2>۱۰ فرصت رتبه‌بندی‌شده برای بلومی</h2></div>
+  <p class="sec-lead">سه‌تای اول اولویت‌اند. هوک هر فرصت آماده‌ی استفاده است؛ با دکمه‌ی «کپی هوک» برداریدش.</p>
+  <div class="tabs" role="group" aria-label="فیلتر فرصت‌ها">
+    <button data-opp="all" aria-pressed="true">همه</button>
+    <button data-opp="trust" aria-pressed="false">اعتماد و اصالت</button>
+    <button data-opp="product" aria-pressed="false">محصول و روتین</button>
+    <button data-opp="content" aria-pressed="false">محتوا و تعامل</button>
+  </div>
+  <div class="opp" id="oppList"></div>
+</section>
+
+<section id="unknowns">
+  <div class="sec-head"><span class="no">۷</span><h2>چه چیزهایی هنوز نامشخص است؟</h2></div>
+  <div class="caveat">
+    <ul>
+      <li><b>حجم تقاضای فارسی</b> برای PDRN، رتینال و برندها: داده‌ی جست‌وجوی معتبر فارسی پیدا نشد؛ فقط عرضه‌ی فروشگاهی دیده شد. پس «ترند ایران» را از این فراتر نگویید.</li>
+      <li><b>سهم واقعی کالای فیک در ایران</b> معلوم نیست؛ منابع از ۱۰ تا ۲۰٪ بازار غیررسمی تا ادعای ۹۵٪ اتحادیه اختلاف دارند.</li>
+      <li><b>قیمت‌های تومان</b> نمونه‌ی یک فروشگاه در یک روزند و با ارز جابه‌جا می‌شوند.</li>
+      <li><b>آمار Pinterest</b> جهانی/APAC است، نه ایران.</li>
+      <li><b>سیاست متا</b> از گزارش‌های ثانویه‌ی دسامبر ۲۰۲۶ خوانده شد، نه مستقیم از صفحه‌ی رسمی متا.</li>
+      <li><b>موجودی و اصل‌بودن هیچ محصول مشخصی</b> برای بلومی در این بررسی تأیید نشد؛ این گزارش ترند است، نه تأیید تأمین‌کننده.</li>
+    </ul>
+  </div>
+
+  <h3 style="margin:30px 0 8px">منابع</h3>
+  <p class="src">همه در ۲۶ دسامبر ۲۰۲۶ خوانده شدند.</p>
+  <ul class="sources">
+    <li>Pinterest Newsroom — گزارش ترند زیبایی ۲۰۲۶، ۶ اکتبر ۲۰۲۶: <a href="https://newsroom.pinterest.com/en-sg/news/beauty-trend-report-2026/" target="_blank" rel="noopener">newsroom.pinterest.com</a></li>
+    <li>جوایز Olive Young 2026 (اعلام ۲۹ نوامبر ۲۰۲۶): <a href="https://themonodist.com/olive-young-awards-2026/" target="_blank" rel="noopener">themonodist.com</a> · <a href="https://seoulunfiltered.com/blog/olive-young-awards-2026/" target="_blank" rel="noopener">seoulunfiltered.com</a></li>
+    <li>Allure — Medicube و PDRN، به‌روزرسانی ۲۷ نوامبر ۲۰۲۶: <a href="https://www.allure.com/story/best-medicube-products" target="_blank" rel="noopener">allure.com</a></li>
+    <li>تحلیل ترکیبات محصولات وایرال کره‌ای ۲۰۲۶: <a href="https://tinycosmeticsdp.com/en/article/trending-korean-cosmetics-2026-inci-analysis-pdrn-reviews/" target="_blank" rel="noopener">tinycosmeticsdp.com</a></li>
+    <li>مواد ترند مراقبت پوست، آگوست ۲۰۲۶: <a href="https://www.moesgroup.com/post/top-10-trending-skincare-ingredients-august-2026/" target="_blank" rel="noopener">moesgroup.com</a></li>
+    <li>Cosmoprof Las Vegas 2026: <a href="https://www.bradfordlabs.com/cosmoprof-lasvegas-2026/" target="_blank" rel="noopener">bradfordlabs.com</a></li>
+    <li>افرا مارکت — راهنما و قیمت شیگلم: <a href="https://afra-market.ir/sheglam-makeup-buying-guide-and-prices" target="_blank" rel="noopener">afra-market.ir</a></li>
+    <li>فهرست‌های «طرح»: <a href="https://seriracosmetic.com/" target="_blank" rel="noopener">seriracosmetic.com</a> · <a href="https://madamino.com/" target="_blank" rel="noopener">madamino.com</a></li>
+    <li>IndexBox — بازار زیبایی ایران ۲۰۲۶: <a href="https://www.indexbox.io/store/iran-beauty-make-up-and-skin-care-preparations-market-analysis-forecast-size-trends-and-insights/" target="_blank" rel="noopener">indexbox.io</a></li>
+    <li>نقل‌قول اتحادیه در خبرفوری/ویستا: <a href="https://vista.ir/2610/346/fc9an/%D9%81%D8%B1%D9%88%D8%B4-%D9%84%D9%88%D8%A7%D8%B2%D9%85-%D8%A2%D8%B1%D8%A7%DB%8C%D8%B4%DB%8C-%D8%A8%D9%87-%D8%AF%D9%84%DB%8C%D9%84-%DA%AF%D8%B1%D8%A7%D9%86%DB%8C-%DB%B7%DB%B0-%D8%AF%D8%B1%D8%B5%D8%AF-%D8%A7%D9%81%D8%AA-%DA%A9%D8%B1%D8%AF-%DB%B9%DB%B5-%D8%AF%D8%B1%D8%B5%D8%AF-%DA%A9%D8%A7%D9%84%D8%A7%D9%87%D8%A7-%D8%A2%D8%B1%D8%A7%DB%8C%D8%B4%DB%8C-%D8%AA%D9%82%D9%84%D8%A8%DB%8C-%D9%87%D8%B3%D8%AA%D9%86%D8%AF" target="_blank" rel="noopener">vista.ir</a></li>
+    <li>اتاق اصناف تهران — واردات هوشمند: <a href="https://otaghasnaftehran.ir/%d9%88%d8%a7%d8%b1%d8%af%d8%a7%d8%aa-%d9%87%d9%88%d8%b4%d9%85%d9%86%d8%af-%d9%85%d8%a7%d9%86%d8%b9%db%8c-%d8%a8%d8%b1%d8%a7%db%8c-%da%af%d8%b3%d8%aa%d8%b1%d8%b4-%da%a9%d8%a7%d9%84%d8%a7%d9%87%d8%a7/" target="_blank" rel="noopener">otaghasnaftehran.ir</a></li>
+    <li>راهنمای TTAC: <a href="https://tyanaco.ir/blog/product-authenticity-barcode-search-methods/" target="_blank" rel="noopener">tyanaco.ir</a></li>
+    <li>راهنمای تشخیص اصل، ۱۸ دسامبر ۲۰۲۶: <a href="https://hadisarayeshi.shop/blog/edu/%d8%b1%d8%a7%d9%86%d9%85%d8%a7%db%8c-%d8%b2%db%8c%d8%a8%d8%a7%db%8c%db%8c-%d9%88-%d8%a7%d8%b1%d8%a7%db%8c%d8%b4/%d8%aa%d8%b4%d8%ae%db%8c%d8%b5-%d9%84%d9%88%d8%a7%d8%b2%d9%85-%d8%a2%d8%b1%d8%a7%db%8c%d8%b4%db%8c-%d8%a7%d8%b5%d9%84/" target="_blank" rel="noopener">hadisarayeshi.shop</a></li>
+    <li>راهنمای ریلز مراقبت پوست: <a href="https://koreanoem.com/guide-instagram-reels-for-skincare" target="_blank" rel="noopener">koreanoem.com</a></li>
+    <li>سیاست قبل/بعد متا (ثانویه): <a href="https://kiteline.powerads.group/fix/ad-rejected-before-and-after/" target="_blank" rel="noopener">kiteline.powerads.group</a> · <a href="https://adplay.ai/blog/before-after-ads" target="_blank" rel="noopener">adplay.ai</a></li>
+    <li>برچسب Paid partnership (ثانویه): <a href="https://mossreels.com/blog/instagram-paid-partnership-label/" target="_blank" rel="noopener">mossreels.com</a></li>
+    <li>عرضه‌ی فارسی رتینال PDRN: <a href="https://geminivio.com/shop/mabup-yeoshin-pdrn-retinal-shot/" target="_blank" rel="noopener">geminivio.com</a></li>
+  </ul>
+</section>
+
+<footer>
+  <p class="petal">🌸</p>
+  <p>بلومی — پوستت ارزشش رو داره که اصل استفاده کنی</p>
+</footer>
+
+</div>
+<script>
+var fa=function(n){return String(n).replace(/\d/g,function(d){return "۰۱۲۳۴۵۶۷۸۹"[d]})};
+
+/* Pinterest bars */
+var bars=[
+ {fa:"آرایش یخی",en:"frosted makeup",v:286},
+ {fa:"شوینده‌ی بدن برای پوست درخشان",en:"body wash for glowing skin",v:206},
+ {fa:"روتین مراقبت بدن",en:"body care routine aesthetic",v:202},
+ {fa:"رژگونه‌ی رز خاکی",en:"dusty rose blush",v:189},
+ {fa:"پوست ابری",en:"cloud skin",v:153},
+ {fa:"رژگونه‌ی هلویی",en:"peach blush makeup",v:148},
+ {fa:"لوسیون بدن رتینول‌دار",en:"retinol body lotion",v:144},
+ {fa:"لب محو",en:"blurred lips",v:86},
+ {fa:"سد پوستی سالم",en:"healthy skin barrier",v:71,brown:true},
+ {fa:"سم‌زدایی پوست سر",en:"scalp detox",v:21}
+];
+var max=286, barsEl=document.getElementById("bars");
+bars.forEach(function(b){
+  var row=document.createElement("div");row.className="bar-row";
+  row.innerHTML='<div class="lbl">'+b.fa+'<small class="en">'+b.en+'</small></div>'+
+    '<div class="track"><div class="fill'+(b.brown?" brown":"")+'" data-w="'+(b.v/max*100)+'"></div></div>'+
+    '<div class="val">+'+fa(b.v)+'٪</div>';
+  barsEl.appendChild(row);
+});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){
+  if(e.isIntersecting){e.target.querySelectorAll(".fill").forEach(function(f){f.style.width=f.dataset.w+"%"});io.unobserve(e.target)}
+})},{threshold:.25});
+io.observe(document.getElementById("pinChart"));
+
+/* Olive Young winners */
+var winners=[
+ {cat:"skin",title:"سرم",items:[["Torriden Dive-In Hyaluronic"],["Anua PDRN Capsule 100"],["Wellage Hyaluronic"],["Medicube PDRN Pink Peptide","انتخاب MD","MD"]]},
+ {cat:"skin",title:"کرم",items:[["Aestura Atobarrier 365"],["S.Nature Aqua Squalane"],["La Roche-Posay Cicaplast B5+"],["Dr.Althea 345","انتخاب MD","MD"]]},
+ {cat:"skin",title:"تونر و میست",items:[["d'Alba White Truffle First Spray"],["Round Lab Dokdo"],["Anua PDRN Mist","انتخاب MD","MD"]]},
+ {cat:"skin",title:"ضدآفتاب",items:[["Round Lab Birch Juice SPF50+ / PA++++"],null,["SKIN1004 Hyalu-Cica Sun Serum"]]},
+ {cat:"skin",title:"ماسک و پد",items:[["Mediheal Madecassoside","ماسک و پد","۱"],null,["Biodance Collagen Mask"]]},
+ {cat:"makeup",title:"لب",items:[["rom&nd Juicy Lasting Tint","تینت لب","۱"],["Torriden Solid-In Ceramide Lip Essence","مراقبت لب","۱"],["Laneige Lip Sleeping Mask","مراقبت لب","۳"]]},
+ {cat:"makeup",title:"گونه و کانتور",items:[["lilybyred Luv Beam Cheek Balm"]]},
+ {cat:"makeup",title:"کوشن",items:[["Jung Saem Mool Skin Nuder"],["Clio Kill Cover"]]},
+ {cat:"body",title:"بدن و مو",items:[["Illiyoon Ceramide Ato","شوینده و لوسیون بدن","۱"],["Labo-H Scalp Shampoo","شامپوی پوست سر","✦"],["Unove Deep Damage Treatment","درمان مو","✦"]]}
+];
+var winGrid=document.getElementById("winGrid");
+function renderWinners(f){
+  winGrid.innerHTML="";
+  winners.filter(function(w){return f==="all"||w.cat===f}).forEach(function(w){
+    var card=document.createElement("article");card.className="card";
+    var h="<h3>"+w.title+"</h3>";
+    w.items.forEach(function(it,i){
+      if(!it)return;
+      var badge=it[2]||fa(i+1);
+      h+='<div class="rank"><span class="n'+(badge==="۱"?" first":"")+'">'+badge+'</span><span><span class="en">'+it[0]+"</span>"+
+         (it[1]?' <span class="md">— '+it[1]+"</span>":"")+"</span></div>";
+    });
+    card.innerHTML=h;winGrid.appendChild(card);
+  });
+}
+renderWinners("all");
+document.querySelectorAll("[data-filter]").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    document.querySelectorAll("[data-filter]").forEach(function(b){b.setAttribute("aria-pressed","false")});
+    btn.setAttribute("aria-pressed","true");renderWinners(btn.dataset.filter);
+  });
+});
+
+/* Opportunities */
+var opps=[
+ {cat:"trust",catFa:"اعتماد و اصالت",t:"سری «اصل یا فیک؟» روی هر بار جدید",why:"اعتماد مسئله‌ی اول ایران است و های‌کپی‌ها بچ‌کد واقعی را کپی می‌کنند؛ بچ‌کد + انقضا + TTAC (اگر دارد) را با هم نشان بدهید.",hook:"بچ‌کدش درسته، پس اصله؟ نه! این ۳ تا رو با هم چک کن"},
+ {cat:"product",catFa:"محصول و روتین",t:"پک زمستانی سد پوستی تهران",why:"زمستان تهران + رتبه‌ی ۱ کرم Aestura و بالم لب Torriden در Olive Young: شوینده‌ی ملایم + کرم سرامیدی + بالم لب.",hook:"پوستت بعد شستن می‌کشه؟ روتین زمستونی تهرانت این ۳ قدمه"},
+ {cat:"product",catFa:"محصول و روتین",t:"آموزش صادقانه‌ی PDRN",why:"PDRN ترند اول K-beauty است ولی شواهد موضعی‌اش محدود؛ صداقت درباره‌اش تمایز بلومی می‌شود. دمو با Anua یا Medicube.",hook:"PDRN معجزه‌ست یا تبلیغ؟ چیزی که فروشنده‌ها نمی‌گن"},
+ {cat:"product",catFa:"محصول و روتین",t:"ضدآفتاب سرمی زمستانی زیر آرایش",why:"ضدآفتاب رتبه‌دار کره (Round Lab / SKIN1004) + نیاز زمستان تهران؛ تست بدون سفیدک روی پوست واقعی.",hook:"زمستونه، ضدآفتاب نمی‌خواد؟ همین اشتباه لک می‌سازه"},
+ {cat:"product",catFa:"محصول و روتین",t:"رتینال برای مبتدی‌ها",why:"ضدپیری ملایم ترند است و تحمل پوست در زمستان کمتر؛ شروع کم، ساندویچ مرطوب‌کننده، هشدار بارداری و تحریک.",hook:"رتینال رو این‌جوری شروع کن که پوستت نسوزه"},
+ {cat:"trust",catFa:"اعتماد و اصالت",t:"«طرح» در برابر اصل، از نزدیک",why:"بازار طرح کیکو/شیگلم علنی و ارزان است؛ سواچ، وزن، چاپ و بو را مقایسه کنید، بدون نام‌بردن از فروشگاه.",hook:"لیپ‌گلاس ارزون با اصلش چه فرقی داره؟ از نزدیک ببین"},
+ {cat:"product",catFa:"محصول و روتین",t:"بالم گونه + تینت لب روی پوست واقعی",why:"گونه‌ی برجسته در پینترست و برنده‌های Olive Young (rom&nd و lilybyred) هم‌جهت‌اند.",hook:"رژگونه رو این‌جا بزن، صورتت لیفت‌شده‌تر دیده می‌شه"},
+ {cat:"trust",catFa:"اعتماد و اصالت",t:"آنباکس بار جدید و بسته‌بندی سفارش تهران",why:"پشت صحنه یعنی اثبات منبع؛ در ۱۵ ثانیه، با تاریخ انقضا در قاب. ارسال تهران مزیت سرعت شماست.",hook:"بار جدید رسید؛ قبل از فروش، انقضاش رو با هم چک کنیم"},
+ {cat:"product",catFa:"محصول و روتین",t:"بدن و دست زمستانی",why:"ترند Skinvested پینترست + خشکی دست و بدن در گرمای خانه؛ لوسیون سرامیدی بدن و کرم دست (Illiyoon-type).",hook:"فقط صورتت خشک نیست؛ دست و بدنت هم سد پوستی دارن"},
+ {cat:"content",catFa:"محتوا و تعامل",t:"لایو هفتگی «روتینت رو بیار، اصلاحش کنیم»",why:"پاسخ به دایرکت و کامنت فرمت کم‌ریسک و فروش‌ساز است؛ UGC مشتری با اجازه و برچسب همکاری.",hook:"عکس روتینت رو بفرست؛ زنده می‌گم چی رو حذف کنی"}
+];
+var oppList=document.getElementById("oppList");
+function renderOpps(f){
+  oppList.innerHTML="";
+  opps.forEach(function(o,i){
+    if(f!=="all"&&o.cat!==f)return;
+    var a=document.createElement("article");if(i<3)a.className="top";
+    a.innerHTML='<span class="rankno">'+fa(i+1)+'</span><div><span class="cat">'+o.catFa+'</span><h3>'+o.t+'</h3>'+
+      '<p class="why">'+o.why+'</p><div class="hook"><q>'+o.hook+'</q>'+
+      '<button class="copy" type="button">کپی هوک</button></div></div>';
+    a.querySelector(".copy").addEventListener("click",function(){
+      var btn=this;
+      function done(){btn.textContent="کپی شد ✓";setTimeout(function(){btn.textContent="کپی هوک"},1800)}
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(o.hook).then(done).catch(function(){fallback()});
+      }else fallback();
+      function fallback(){
+        var ta=document.createElement("textarea");ta.value=o.hook;document.body.appendChild(ta);
+        ta.select();try{document.execCommand("copy");done()}catch(e){btn.textContent="کپی نشد"}
+        document.body.removeChild(ta);
+      }
+    });
+    oppList.appendChild(a);
+  });
+}
+renderOpps("all");
+document.querySelectorAll("[data-opp]").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    document.querySelectorAll("[data-opp]").forEach(function(b){b.setAttribute("aria-pressed","false")});
+    btn.setAttribute("aria-pressed","true");renderOpps(btn.dataset.opp);
+  });
+});
+</script>
+</body>
+</html>
