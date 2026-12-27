@@ -5,7 +5,7 @@
 ## گیت‌هاب
 
 - ریپازیتوری عمومی: https://github.com/erfanhazratgholi/bloomy
-- پروژه گیت‌هاب «Bloomy» (خصوصی، متصل به ریپازیتوری): https://github.com/users/erfanhazratgholi/projects/2
+- پروژه گیت‌هاب «Bloomy» (عمومی، متصل به ریپازیتوری): https://github.com/users/erfanhazratgholi/projects/2
 - کارهای باز بلومی در ستون Todo پروژه ثبت شده‌اند.
 
 ## پیج
