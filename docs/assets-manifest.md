@@ -86,3 +86,15 @@
 | `proactivity/bloomy-manual-publish-fallback/pack/3-benefit-primer/02.png` | 588 KB |
 | `proactivity/bloomy-manual-publish-fallback/pack/3-benefit-primer/03.png` | 224 KB |
 | `proactivity/bloomy-manual-publish-fallback/bloomy-manual-publish-fallback.zip` | 6488 KB |
+
+## سری دوم محتوا (۹ دی ۱۴۰۵)
+
+| فایل | حجم |
+|---|---:|
+| `bloomy-series2/kiko/01.jpg` | 187 KB |
+| `bloomy-series2/kiko/02.jpg` | 166 KB |
+| `bloomy-series2/kiko/03.jpg` | 153 KB |
+| `bloomy-series2/sheglam/01.png` | 658 KB |
+| `bloomy-series2/sheglam/02.png` | 452 KB |
+| `bloomy-series2/sheglam/03.png` | 428 KB |
+| `bloomy-series2/sheglam-contact-sheet.jpg` | 78 KB |
