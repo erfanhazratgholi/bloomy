@@ -56,3 +56,33 @@
 | `proactivity/bloomy-routine-post/styles/style-1-minimal.jpg` | 105 KB |
 | `proactivity/bloomy-routine-post/styles/style-2-pink.jpg` | 117 KB |
 | `proactivity/bloomy-routine-post/styles/style-3-brown-luxury.jpg` | 136 KB |
+
+## سه کاروسل محصول ۷ و ۸ دی ۱۴۰۵
+
+| `bloomy-top3-slides/03/01.png` | 1189 KB |
+| `bloomy-top3-slides/03/02.png` | 625 KB |
+| `bloomy-top3-slides/03/03.png` | 400 KB |
+| `bloomy-top3-slides/03/04.png` | 243 KB |
+| `bloomy-top3-slides/07/01.png` | 1273 KB |
+| `bloomy-top3-slides/07/02.png` | 687 KB |
+| `bloomy-top3-slides/07/03.png` | 241 KB |
+| `bloomy-top3-slides/08/01.png` | 1170 KB |
+| `bloomy-top3-slides/08/02.png` | 587 KB |
+| `bloomy-top3-slides/08/03.png` | 222 KB |
+| `bloomy-top3-slides/contact-sheet.jpg` | 117 KB |
+
+## پک انتشار دستی ۷ دی ۱۴۰۵ (نسخه جایگزین، در صورت قطع اتصال اینستاگرام)
+
+همان ۱۰ اسلاید سه کاروسل محصول، با نام پوشه‌های مرتب برای انتشار دستی؛ متن راهنما در `content/manual-publish-fallback-2026-12-28.md` است.
+
+| `proactivity/bloomy-manual-publish-fallback/pack/1-sheglam-blush/01.png` | 1192 KB |
+| `proactivity/bloomy-manual-publish-fallback/pack/1-sheglam-blush/02.png` | 628 KB |
+| `proactivity/bloomy-manual-publish-fallback/pack/1-sheglam-blush/03.png` | 400 KB |
+| `proactivity/bloomy-manual-publish-fallback/pack/1-sheglam-blush/04.png` | 244 KB |
+| `proactivity/bloomy-manual-publish-fallback/pack/2-benefit-brow/01.png` | 1276 KB |
+| `proactivity/bloomy-manual-publish-fallback/pack/2-benefit-brow/02.png` | 688 KB |
+| `proactivity/bloomy-manual-publish-fallback/pack/2-benefit-brow/03.png` | 244 KB |
+| `proactivity/bloomy-manual-publish-fallback/pack/3-benefit-primer/01.png` | 1172 KB |
+| `proactivity/bloomy-manual-publish-fallback/pack/3-benefit-primer/02.png` | 588 KB |
+| `proactivity/bloomy-manual-publish-fallback/pack/3-benefit-primer/03.png` | 224 KB |
+| `proactivity/bloomy-manual-publish-fallback/bloomy-manual-publish-fallback.zip` | 6488 KB |
