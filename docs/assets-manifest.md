@@ -98,3 +98,39 @@
 | `bloomy-series2/sheglam/02.png` | 452 KB |
 | `bloomy-series2/sheglam/03.png` | 428 KB |
 | `bloomy-series2/sheglam-contact-sheet.jpg` | 78 KB |
+
+## هایلایت‌های پیج (۹ دی ۱۴۰۵، منتشرنشده)
+
+| فایل | حجم |
+|---|---:|
+| `bloomy-highlights/01-darbare-bloomy/cover.jpg` | 84 KB |
+| `bloomy-highlights/01-darbare-bloomy/slide-1.jpg` | 133 KB |
+| `bloomy-highlights/01-darbare-bloomy/slide-2.jpg` | 153 KB |
+| `bloomy-highlights/01-darbare-bloomy/slide-3.jpg` | 121 KB |
+| `bloomy-highlights/01-darbare-bloomy/slide-4.jpg` | 134 KB |
+| `bloomy-highlights/02-mahsolat/cover.jpg` | 75 KB |
+| `bloomy-highlights/02-mahsolat/slide-1.jpg` | 106 KB |
+| `bloomy-highlights/02-mahsolat/slide-2.jpg` | 122 KB |
+| `bloomy-highlights/02-mahsolat/slide-3.jpg` | 115 KB |
+| `bloomy-highlights/02-mahsolat/slide-4.jpg` | 109 KB |
+| `bloomy-highlights/03-soalha/cover.jpg` | 78 KB |
+| `bloomy-highlights/03-soalha/slide-1.jpg` | 100 KB |
+| `bloomy-highlights/03-soalha/slide-2.jpg` | 118 KB |
+| `bloomy-highlights/03-soalha/slide-3.jpg` | 86 KB |
+| `bloomy-highlights/03-soalha/slide-4.jpg` | 131 KB |
+| `bloomy-highlights/04-routine-poost/cover.jpg` | 84 KB |
+| `bloomy-highlights/04-routine-poost/slide-1.jpg` | 102 KB |
+| `bloomy-highlights/04-routine-poost/slide-2.jpg` | 98 KB |
+| `bloomy-highlights/04-routine-poost/slide-3.jpg` | 115 KB |
+| `bloomy-highlights/04-routine-poost/slide-4.jpg` | 121 KB |
+| `bloomy-highlights/contact-sheet.jpg` | 317 KB |
+
+## لیپ‌گلاس کیکو (۱۰ دی ۱۴۰۵)
+
+| فایل | حجم |
+|---|---:|
+| `bloomy-kiko-lipgloss/01.jpg` | 224 KB |
+| `bloomy-kiko-lipgloss/02.jpg` | 235 KB |
+| `bloomy-kiko-lipgloss/03.jpg` | 183 KB |
+| `bloomy-kiko-lipgloss/all-slides.jpg` | 503 KB |
+| `bloomy-kiko-lipgloss/kiko-lipgloss-carousel.zip` | 629 KB |
